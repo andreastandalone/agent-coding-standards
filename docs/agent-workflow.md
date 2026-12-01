@@ -87,6 +87,7 @@ When work continues in a new session, write a handoff with `docs/templates/hando
 
 - The gate green before saying "done" (`quality-gate.md`). If something fails or was skipped, say so.
 - Visual work: screenshots compared with the LETTER of the decisions taken, point by point, not "by eye". Then the owner looks.
+- **UI work runs the skill `ui-slop-check` before it is shown** (`frontend-standards.md`, section 8).
 - **Read the screenshot, do not stop at the green test.** Bugs that pass every assertion are often obvious in the image.
 - **Check every place the change appears**, on the real pages, not only in the Pattern Library: desktop and mobile widths, every theme the app has.
 - **Never type credentials** into a page. Protected pages are verified on the code, or by the owner.

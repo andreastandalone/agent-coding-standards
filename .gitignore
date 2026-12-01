@@ -10,4 +10,5 @@ _sources/
 
 # Skills installed from skills-lock.json when testing the pack
 .agents/
-.claude/skills/
+.claude/skills/*
+!.claude/skills/ui-slop-check/

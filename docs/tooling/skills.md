@@ -21,7 +21,16 @@ Skills run with the agent's full permissions: read a skill in full before adding
 | `fortify` | ghaida/intent | Every state outside the happy path: errors, empty, loading, edge cases |
 | `include` | ghaida/intent | Accessibility as design, not compliance |
 
-The UX skills give method, not aesthetics. On fonts, colors and brand the project's design system wins (`AGENTS.md`, Precedence). Visual AI slop is handled by lint, not by a skill (`docs/frontend-standards.md`, section 8).
+The UX skills give method, not aesthetics. On fonts, colors and brand the project's design system wins (`AGENTS.md`, Precedence).
+
+## The pack's own skills
+
+Committed in `.claude/skills/`, not in the lock:
+
+| Skill | Use it |
+|---|---|
+| `ui-slop-check` | Before any UI is shown or delivered: lint, screenshots, the AI slop tells of `docs/frontend-standards.md`, section 8 |
+| `<project>-architecture` | Created by the project when its architecture notes outgrow `AGENTS.md` |
 
 ## Install or restore
 

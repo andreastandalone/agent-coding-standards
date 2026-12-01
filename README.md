@@ -32,7 +32,7 @@ docs/                all the rules, read before the matching work
   adr/               decision records (template inside)
   templates/         issue, handoff, round brief, CONTEXT.md, CHANGELOG.md, dependencies
   tooling/           lint snippets, CI, gitignore, skills, setup notes
-.claude/             settings, SessionStart hook, /release command
+.claude/             settings, SessionStart hook, /release command, ui-slop-check skill
 .githooks/           pre-commit, pre-push
 ```
 
@@ -63,7 +63,7 @@ docs/                all the rules, read before the matching work
 ## Credits
 
 - The quality gate, the "working notes" and the slop-to-control table owe a lot to Valerio Innocenti Sedili's talk [Vibe coding senza slop](https://github.com/innocentiv/vibe-coding-without-slop) (BolognaJS, November 2026) and to the [cedo](https://github.com/innocentiv/cedo) repository it describes.
-- The AI slop tells in `docs/frontend-standards.md` are adapted from [impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache-2.0).
+- The AI slop tells in `docs/frontend-standards.md` and the `ui-slop-check` skill are adapted from [impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache-2.0).
 - Pinned skills: [mattpocock/skills](https://github.com/mattpocock/skills) and [Intent](https://github.com/ghaida/intent) by Ghaida Zahran (CC0).
 
 ## License

@@ -17,7 +17,7 @@ This file holds only what an agent cannot read in the code in a minute. Keep it 
 | Before | Read |
 |---|---|
 | Writing or reviewing code | [docs/coding-standards.md](docs/coding-standards.md), [docs/quality-gate.md](docs/quality-gate.md) |
-| UI, CSS or component work | [docs/frontend-standards.md](docs/frontend-standards.md) |
+| UI, CSS or component work | [docs/frontend-standards.md](docs/frontend-standards.md); before delivering it, the skill `ui-slop-check` |
 | Designing or changing a surface | [docs/ux-principles.md](docs/ux-principles.md) |
 | Writing any text a person reads | [docs/writing-rules.md](docs/writing-rules.md) |
 | Git, release, deploy, migrations, production | [docs/git-and-release.md](docs/git-and-release.md) |

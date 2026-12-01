@@ -108,31 +108,85 @@ When a project already ships a utility-first ecosystem, do not fight it and do n
 
 ## 8. AI slop tells
 
-Patterns that make an interface read as "an AI made this", whatever the brand. They are banned by default. The design system can allow one on purpose: write the exception in `AGENTS.md` (Absolute rules) with its reason. Most are lint rules in the gate (`docs/tooling/stylelint-ai-slop.json`, the ESLint snippet for utility classes); the rest are checked in review.
+Patterns that make an interface read as "an AI made this", whatever the brand. They are banned by default. The design system wins: where it has already committed to one of these on purpose (a font, a dark theme, a kicker), write the exception in `AGENTS.md` (Absolute rules) with its reason, and it stops being a tell. The skill `ui-slop-check` (`.claude/skills/`) runs this list before any UI is delivered.
 
-**Enforced by lint**
+**The test:** if someone could look at the screen and say "an AI made that" without hesitating, it fails. For app UI (dashboards, settings, tools) the test is different: would someone fluent in the best tools of the category trust it, or pause at every subtly-off component? There the failure is strangeness without purpose, not plainness.
 
-- **Side-stripe borders**: `border-left` or `border-right` wider than 1px as a colored accent on cards, list items, callouts or alerts. Use a full border, a background tint, a leading icon, or nothing.
-- **Gradient text**: `background-clip: text` over a gradient. Emphasis comes from weight or size.
-- **Over-rounded containers**: a radius of 24px or more on cards, sections or inputs. A full pill is fine for tags and buttons.
-- **Arbitrary z-index** (`999`, `9999`): use a named z-index scale in the tokens.
+### Enforced by lint
+
+`docs/tooling/stylelint-ai-slop.json`, and the ESLint snippet for utility classes:
+
+- **Side-stripe borders**: `border-left` or `border-right` wider than 1px as a colored accent on cards, list items, callouts or alerts. Worse on a rounded card, where the stripe fights the corners. Use a full border, a background tint, a leading icon, or nothing.
+- **Gradient text**: `background-clip: text` over a gradient, often on headings and metrics. Solid color; emphasis through weight or size.
+- **Over-rounded containers**: a radius of 24px or more on cards, sections or inputs. Cards stop at 12 to 16px; a full pill is fine for tags and buttons.
+- **Arbitrary z-index** (`999`, `9999`): a named z-index scale in the tokens (dropdown, sticky, backdrop, modal, toast, tooltip).
 - **Decorative stripe backgrounds** (`repeating-linear-gradient`).
 - **Glass by default**: `backdrop-filter: blur()` needs a justified disable comment.
 - **Warm-neutral token names** (`--cream`, `--sand`, `--beige`, `--paper`, `--parchment`, `--linen`, `--ivory`, `--bone`, `--wheat`): the name is already the tell.
+- **Bounce or elastic easing** (a `cubic-bezier` that overshoots): real objects decelerate. Use an exponential ease-out.
+- **Justified text**: uneven word spacing. Left-aligned body text.
+- **Crushed letter spacing**: tighter than `-0.04em`. Tighten display type optically, never until letters touch.
+- **Animating layout properties** (`width`, `height`, `padding`, `margin`, `top`, `left`): use `transform` and `opacity`, or `grid-template-rows` for height.
 
-**Checked in review**
+### Checked in review: layout and components
 
-- A cream, sand or beige near-white page background; a purple-to-blue gradient as the accent.
-- Cards inside cards. Cards as the default container: use spacing and alignment, and a card only when the content is distinct and actionable.
-- Identical card grids: icon, heading and text repeated with the same size.
-- The hero-metric template: big number, small label, supporting stats, gradient accent.
-- A tiny uppercase tracked label ("eyebrow") above every section, or numbered markers (01, 02, 03) as section scaffolding. One deliberate kicker, or numbers on a real sequence, are fine.
-- A 1px border and a soft wide shadow on the same element: pick one.
-- Hand-drawn or sketchy SVG illustrations and paper-grain filters: no illustration beats a crude one.
-- Text that overflows its container at some width: check headings at every breakpoint.
-- A modal as the first idea; motion that conveys no state; the same entrance animation on every section; content hidden until a reveal animation fires (it never fires in hidden tabs or headless renderers).
-- An animation without a `prefers-reduced-motion` alternative.
-- Copy tells live in `writing-rules.md`.
+- **Cards inside cards.** Flatten with spacing, type and dividers.
+- **Cards as the default container.** A card only when the content is distinct and actionable; otherwise spacing and alignment.
+- **Identical card grids**: same-sized cards with icon, heading and text, repeated.
+- **Icon tile above a heading**: a small rounded square holding an icon, stacked over the title. Put the icon beside the heading, or in the flow without its own box.
+- **The hero-metric template**: big number, small label, supporting stats, gradient accent.
+- **A hero eyebrow or pill chip**: a tiny uppercase tracked label (or a pill) right above an oversized headline.
+- **Repeated section kickers**: a tiny uppercase tracked label above every section heading.
+- **Numbered section markers** (01, 02, 03) as section scaffolding. Numbers only on a real sequence the reader needs.
+- **A hairline border and a wide soft shadow** on the same element: pick one.
+- **Monotonous spacing**: the same gap everywhere. Tight inside groups, generous between sections.
+- **An oversized hero headline**: a full sentence at display size that fills the viewport. Long headlines go smaller.
+- **Image hover transforms**: images that scale or rotate on hover.
+- **Hand-drawn or sketchy SVG illustrations**, paper-grain and turbulence filters: no illustration beats a crude one.
+- **A modal as the first idea**: try inline and progressive options first.
+- **Reinvented standard controls** (custom scrollbars, odd form controls, non-standard modals) for flavor.
+- **Inconsistent components across screens**: if "save" looks different in two places, one is wrong.
+
+### Checked in review: color and theme
+
+- **A cream, sand or beige page background**: the warm near-white chosen by reflex. Use the palette's own neutral, or a true off-white.
+- **The AI palette**: purple-to-violet gradients, cyan on dark.
+- **Dark mode with glowing accents**: colored shadows and glows on a dark background as the default "cool" look.
+- **Full-saturation accents on inactive states.**
+- **Gray text on a colored background**: use a darker shade of the background's own hue.
+
+### Checked in review: typography
+
+For new choices only; the design system's fonts and scale always win.
+
+- **The reflex font**: faces every generator picks (Inter, Roboto, Geist, Fraunces, Space Grotesk, Plus Jakarta Sans, DM Sans, IBM Plex, Playfair, Instrument Serif and the like). Choose on purpose.
+- **An oversized italic serif headline** as the hero, outside an editorial context.
+- **Flat hierarchy**: sizes too close together; aim for at least a 1.25 ratio between steps on brand pages.
+- **Display fonts in UI labels, buttons and data.**
+- **Monospace as shorthand for "technical"** when the product is not.
+- **All-caps body text**, and wide tracking (above `0.05em`) on anything but short uppercase labels.
+
+### Checked in review: motion
+
+- **Motion that conveys no state**: motion is for state change, feedback, loading and reveal.
+- **The same entrance animation on every section.** Each reveal fits what it reveals.
+- **Content hidden until a reveal animation fires**: it never fires in hidden tabs and headless renderers, and the section ships blank. Reveals enhance content that is already visible.
+- **An animation without a `prefers-reduced-motion` alternative.**
+- **Orchestrated page-load sequences in app UI**: the user is there for a task.
+
+### Checked in review: quality
+
+- **Low contrast**: below 4.5:1 for body text, 3:1 for large text, placeholders included.
+- **Lines longer than about 75 characters** in prose.
+- **Line height below 1.3** on multi-line text.
+- **Body text below 14px** (16px ideal).
+- **Text flush against a border, a colored box or the viewport edge**: at least 12 to 16px inside bordered or colored containers, 16px from the viewport.
+- **Skipped heading levels** (an `h1` then an `h3`).
+- **Broken or placeholder images.**
+- **Content overflowing its container** at some width: check headings at every breakpoint.
+- **Menus, tooltips and popovers clipped** by an `overflow: hidden` ancestor: use the native popover or dialog, `position: fixed`, or a portal.
+
+Copy tells (em dashes, buzzwords, aphoristic cadence, "X theater") live in `writing-rules.md`.
 
 ## 9. Enforcement (make the rules automatic)
 

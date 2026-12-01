@@ -2,23 +2,55 @@
   "rules": {
     "declaration-property-value-disallowed-list": [
       {
-        "/^border-(left|right|inline-start|inline-end)(-width)?$/": ["/(^|\\s)([2-9]|[1-9]\\d+)(\\.\\d+)?px/", "/(^|\\s)(medium|thick)(\\s|$)/"],
-        "/^(-webkit-)?background-clip$/": ["text"],
-        "/^border(-[a-z-]+)?-radius$/": ["/(^|\\s)(2[4-9]|[3-9]\\d)(\\.\\d+)?px/", "/(^|\\s)(1\\.[5-9]\\d*|[2-5](\\.\\d+)?)rem/"],
-        "z-index": ["/^\\d{3,}$/"],
-        "/^(-webkit-)?backdrop-filter$/": ["/blur/"]
+        "/^border-(left|right|inline-start|inline-end)(-width)?$/": [
+          "/(^|\\s)([2-9]|[1-9]\\d+)(\\.\\d+)?px/",
+          "/(^|\\s)(medium|thick)(\\s|$)/"
+        ],
+        "/^(-webkit-)?background-clip$/": [
+          "text"
+        ],
+        "/^border(-[a-z-]+)?-radius$/": [
+          "/(^|\\s)(2[4-9]|[3-9]\\d)(\\.\\d+)?px/",
+          "/(^|\\s)(1\\.[5-9]\\d*|[2-5](\\.\\d+)?)rem/"
+        ],
+        "z-index": [
+          "/^\\d{3,}$/"
+        ],
+        "/^(-webkit-)?backdrop-filter$/": [
+          "/blur/"
+        ],
+        "/^(transition|animation)(-timing-function)?$/": [
+          "/cubic-bezier\\(\\s*[^,]+,\\s*(-|1\\.\\d*[1-9]|[2-9])/",
+          "/cubic-bezier\\([^)]*,\\s*(-|1\\.\\d*[1-9]|[2-9])[^,]*,[^,]*\\)/"
+        ],
+        "text-align": [
+          "justify"
+        ],
+        "letter-spacing": [
+          "/^-0\\.(0[5-9]|[1-9])/"
+        ],
+        "/^transition(-property)?$/": [
+          "/(^|[\\s,])(width|height|padding|margin|top|left|right|bottom|max-height|max-width)(\\s|,|$)/"
+        ]
       },
       {
-        "message": "AI slop tell: side-stripe border, gradient text, over-rounded container, arbitrary z-index or glass by default. See docs/frontend-standards.md, section 8. A deliberate exception gets /* stylelint-disable-line declaration-property-value-disallowed-list -- <reason> */"
+        "message": "AI slop tell: side-stripe border, gradient text, over-rounding, arbitrary z-index, glass by default, bounce easing, justified text, crushed tracking or animated layout. See docs/frontend-standards.md, section 8. A deliberate exception gets /* stylelint-disable-line declaration-property-value-disallowed-list -- <reason> */"
       }
     ],
     "function-disallowed-list": [
-      ["repeating-linear-gradient", "repeating-radial-gradient"],
-      { "message": "AI slop tell: decorative stripe background. See docs/frontend-standards.md, section 8." }
+      [
+        "repeating-linear-gradient",
+        "repeating-radial-gradient"
+      ],
+      {
+        "message": "AI slop tell: decorative stripe background. See docs/frontend-standards.md, section 8."
+      }
     ],
     "custom-property-pattern": [
       "^(?!.*(cream|sand|beige|paper|parchment|linen|ivory|bone|wheat|biscuit|flour)).*$",
-      { "message": "AI slop tell: warm-neutral token name. Name the token for its role (--color-surface), not for a cream or sand tint. See docs/frontend-standards.md, section 8." }
+      {
+        "message": "AI slop tell: warm-neutral token name. Name the token for its role (--color-surface), not for a cream or sand tint. See docs/frontend-standards.md, section 8."
+      }
     ]
   }
 }

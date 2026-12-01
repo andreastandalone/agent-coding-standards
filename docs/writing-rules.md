@@ -21,6 +21,11 @@ Brand rules from `AGENTS.md` still apply (UI language, brand casing, forbidden w
 - **No repeated formulas**: never the same opener or pattern in nearby passages; never turn a scheme into a mechanical template.
 - **No empty closers.**
 - **No scaffolding**: "it's worth noting", "this is about", "what this means is". Say the thing.
+- **No validating openers**: "great question", "you're absolutely right", "that's an interesting point". Start with the substance.
+- **No hooks at the end**: "hope this helps", "let me know", "want me to go deeper?", "if you like we can". One useful question, asked plainly, or nothing.
+- **No essay openers and closers**: "in today's world", "in an increasingly...", "in conclusion", "all things considered".
+- **No sentence opening on a gerund** ("Looking at the data, it emerges that"): subject and verb first.
+- **Logical connectives at the head of sentences** ("moreover", "therefore", "consequently", "furthermore"): the first one passes, from the second on they weigh.
 
 ## 2. Words and images
 
@@ -48,6 +53,8 @@ Brand rules from `AGENTS.md` still apply (UI language, brand casing, forbidden w
 - Zero unexplained jargon, zero obscure cross-references, zero mute referents ("that feature" without saying which). On marketing pages a technical term gets a plain half-sentence the first time; in docs and inside the app it can stand alone.
 - Make causal links explicit.
 - At least one sentence in four says something non-obvious.
+- **Vary the rhythm.** A paragraph where every sentence has the same length is dead even without a banned word: break it, put in a three-word sentence.
+- **No compulsive symmetry**: consecutive paragraphs that open with the same structure, every idea closed with the same cadence, lists that always have three items. Real prose is uneven.
 - Short and to the point: the reference reader has little attention to spare.
 - **Every text is self-contained**: whoever reads it today has not read yesterday's. Never open with a reference to another text or to an event not present.
 
@@ -84,6 +91,7 @@ Brand rules from `AGENTS.md` still apply (UI language, brand casing, forbidden w
 ## 7. Languages and i18n
 
 - **A release leaves no language behind**: languages ship together.
+- **Each language has its own tells.** In Italian, for example: calques from English ("una testimonianza di", "navigare la complessità", "sbloccare il potenziale", "immergiamoci"), inflated words ("cruciale", "imprescindibile", "panorama", "plasmare", "connubio", "all'avanguardia"), empty modifiers ("davvero", "sostanzialmente", "una vera e propria"). A project working in a language keeps its own list here.
 - **The second language is a real language**: written after the first is closed and approved, as an ADAPTED translation. Idioms, openers and constructions are rendered by function with the equivalent, never literally.
 - **i18n keys are for interface labels.** Content (interpretive texts, articles, generated sentences) lives in its own content system, not in the UI translation file.
 - Identical text in several files = a shared key; text that differs even slightly = separate keys. Untranslated words (plan names, trademarks) stay literal, not keys.

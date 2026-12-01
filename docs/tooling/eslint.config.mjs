@@ -25,8 +25,8 @@ const utilityTells = [
     message: 'No arbitrary-value utility (p-[17px], bg-[#333]): use the configured scale or a token. See docs/frontend-standards.md, section 7.',
   },
   {
-    selector: 'Literal[value=/(^|\\s)(border-[lrse]-[2-8]|bg-clip-text|rounded-3xl|backdrop-blur[a-z-]*)(\\s|$)/]',
-    message: 'AI slop tell (side stripe, gradient text, over-rounding or glass by default). See docs/frontend-standards.md, section 8.',
+    selector: 'Literal[value=/(^|\\s)(border-[lrse]-[2-8]|bg-clip-text|rounded-3xl|backdrop-blur[a-z-]*|animate-bounce|text-justify|tracking-tighter)(\\s|$)/]',
+    message: 'AI slop tell (side stripe, gradient text, over-rounding, glass, bounce, justified or crushed text). See docs/frontend-standards.md, section 8.',
   },
 ];
 
