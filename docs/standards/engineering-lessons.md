@@ -205,7 +205,7 @@
 
 - **Wait for `document.fonts.ready`** before generating the PDF, or it silently falls back to system fonts. Better: embedded fonts (woff2 base64), zero network at runtime.
 - **Full-page background**: `html { background }` plus `@page { margin }` and zero margins in `page.pdf()`.
-- **Recent versions**: `headless: 'new'` is no longer valid (use `true`); `element.screenshot()` on an `<svg>` fails, use `page.screenshot({ clip })`.
+- **Recent versions**: use `headless: true` (older examples show `'new'`, which recent versions reject); `element.screenshot()` on an `<svg>` fails, use `page.screenshot({ clip })`.
 - **Generated file cache**: if new data changes the PDF without going through the recomputation that updates its timestamp, invalidate the file explicitly.
 
 ## Web Share API
