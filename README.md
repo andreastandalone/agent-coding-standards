@@ -14,13 +14,13 @@ It works on new and existing projects, and the same line updates an installed co
 
 ## Principles behind everything
 
-- **Maximum simplicity.** The minimum solution that solves the problem; no duplication or complication without a reason.
+- **Maximum simplicity.** Choose the smallest solution that solves the problem, without duplication or needless complexity.
 - **No band-aids.** Fix at the root; a workaround is declared as such, with its cost.
-- **Think laterally.** Before pushing down the obvious road, ask whether the problem can be removed instead of solved.
-- **Checked by machine.** Every rule a machine can check becomes a lint rule, a test or a CI step.
-- **Verify before claiming.** Real state (code, issues, files, data) always beats memory.
+- **Think laterally.** Before taking the obvious road, ask whether the problem can be removed instead of solved.
+- **Trust, but verify.** Agents can skip a written rule, so lint, tests, the quality gate and an independent review check every piece of work.
+- **Real state beats memory.** Before claiming anything, the agent checks the code, issues, files and data.
 - **Decisions belong to the owner.** The agent recommends, explains in plain words, then executes on an explicit ok.
-- **Never the em dash** (U+2014), in any text, comment or message.
+- **Never the em dash.** U+2014 stays out of every text, comment and message.
 
 ## What it is not
 
