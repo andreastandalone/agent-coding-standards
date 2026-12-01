@@ -1,8 +1,8 @@
 # Frontend Standards
 
-> Rules for UI code: CSS architecture, naming, tokens, typography, components. Self-contained: every concept it uses is defined here. Meant to apply to any project, new or already started (see section 10 for adoption). It takes precedence over default behavior. General coding rules (thinking, naming, comments, errors, tests) live in the companion `coding-standards` document/skill: read both when working on UI.
+> Rules for UI code: CSS architecture, naming, tokens, typography, components. Self-contained: every concept it uses is defined here. Meant to apply to any project, new or already started (see section 11 for adoption). It takes precedence over default behavior. General coding rules (thinking, naming, comments, errors, tests) live in the companion `coding-standards` document/skill: read both when working on UI.
 
-Guiding principle: code is written once and read a hundred times. Optimize for readability and maintainability, not for the rush of the moment.
+Guiding principle: code is read far more often than it is written, so readability and maintainability come first.
 
 ## 1. Architecture: two regimes, no third place
 
@@ -55,7 +55,7 @@ A **token** is a design-system value defined once (typically a CSS custom proper
 Three cases, to tell apart every time you are about to write a value:
 
 1. **System value (color, font, radius, duration, shadow, z-index): always a token.** Colors especially: never a hex value inside a component, always `var(--color-...)`. If the token does not exist, create it in the global core, then use it.
-2. **Spacing and sizes: use the existing SCALE, not arbitrary values.** If the project has a spacing scale (a finite set of steps), lean on it. The problem is not the number itself, it is inventing one that is off the scale: if you reach for `14px`, it almost always means the right step was `12` or `16`. A scale is a finite set of values, not one token per number.
+2. **Spacing and sizes: use the existing SCALE, not arbitrary values.** If the project has a spacing scale (a finite set of steps), lean on it. The problem is a number off the scale: if you reach for `14px`, it almost always means the right step was `12` or `16`. A scale is a finite set of values, not one token per number.
 3. **A truly local, one-off value: a named constant, not a global token.** Example: the internal math of an SVG drawing (radii, offsets). It is not part of the design system, but it must not be scattered as a magic number: give it a name (a constant in the component, or a scoped CSS variable).
 
 ```css
@@ -184,13 +184,13 @@ For new choices only; the design system's fonts and scale always win.
 - **Skipped heading levels** (an `h1` then an `h3`).
 - **Broken or placeholder images.**
 - **Content overflowing its container** at some width: check headings at every breakpoint.
-- **Menus, tooltips and popovers clipped** by an `overflow: hidden` ancestor: use the native popover or dialog, `position: fixed`, or a portal.
+- **Menus, tooltips and popovers clipped** by an `overflow: hidden` ancestor: use the native popover or dialog, or `position: fixed` (`engineering-lessons.md`, Frontend behavior).
 
 Copy tells (em dashes, buzzwords, aphoristic cadence, "X theater") live in `writing-rules.md`.
 
 ## 9. Enforcement (make the rules automatic)
 
-Written rules are not enough: they must be enforced by something mechanical, so they do not depend on the memory of whoever is writing.
+Every rule here that a machine can check is enforced mechanically (`quality-gate.md`), so it does not depend on the memory of whoever is writing.
 
 - **ESLint** forbids the `style` prop on DOM elements. Legitimate exceptions (CSS variables, dynamic values) are marked with a justified disable comment.
 - **Stylelint** enforces token discipline in CSS: ban raw hex colors and off-scale lengths in modules (e.g. `declaration-property-value-allowed-list` or a scale plugin). No id selectors and no duplicate properties anywhere, global core included.

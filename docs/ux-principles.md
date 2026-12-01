@@ -4,7 +4,7 @@
 
 ## 1. Hard requirements and foundations
 
-- **A hard requirement is a constraint on the foundation, not a feature to postpone.** If the project must run on web AND mobile stores (or several targets), the stack is chosen by checking it satisfies ALL of them from day zero. "We'll do it later" is not neutral: it is a decision with a future bill. If postponing is really worth it, say so explicitly with cost and risk, and the owner decides. Never postpone silently to optimize immediate speed.
+- **A hard requirement constrains the foundation from day zero.** If the project must run on web AND mobile stores (or several targets), the stack is chosen by checking it satisfies ALL of them from day zero. Postponing it is a decision with a future bill. If postponing is really worth it, say so explicitly with cost and risk, and the owner decides. Never postpone silently to optimize immediate speed.
 - **Logic shared across targets (web, mobile, PDF, email) lives in shared modules**, never only in the web app.
 
 ## 2. Mobile
@@ -46,7 +46,6 @@
 ## 5. Mockups and visual decisions
 
 - **Rendering decisions close on mockups with real data**, not on options in prose. If a choice depends on how it renders, it is provisional until seen.
-- **The mockup is structure, not style.** It uses the real components and the existing look.
 - **An HTML draft is a specification of values**, read in its source (sizes, spacing, copy), not markup to paste into the app.
 - **A comparison mockup = one decision per screen**: variants side by side and labelled, one person/dataset, texts compressed to one line with expansion. Never a dump of everything in sequence.
 - **Before an A/B comparison, check that B's distinctive trait really exists.** A comparison where only the container changes is empty.

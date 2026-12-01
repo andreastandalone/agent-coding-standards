@@ -29,17 +29,17 @@ Brand rules from `AGENTS.md` still apply (UI language, brand casing, forbidden w
 
 ## 2. Words and images
 
-- Simple, modern vocabulary, zero embellishment. The reader is busy.
+- Use simple, modern words without embellishment: the reader is busy.
 - Suspect words: "seamless", "leverage", "empower", "unlock", "elevate", "ultimate", "advanced", "robust", "cutting-edge", "game-changer", "effortless", "powerful". If a sentence needs one to sound good, it has nothing to say. The owner decides the brand vocabulary: never flag a word on the strength of this list alone.
 - No out-of-register fancy words, no worn or invented idioms, no calques from another language.
 - No plural abstract images ("two prides colliding"), no empty poetic images, no accounting or mechanical metaphors for feelings.
-- **A concrete detail replaces the abstract word, it is not added on top**: same length, more substance. Concrete means a gesture, not a context.
+- **A concrete detail takes the place of the abstract word**: same length, more substance. Concrete means a gesture or an object.
 - **Precision over caution**: a precise detail from the source stays precise; diluting it into a generic sentence produces empty words.
 
 ## 3. Tone
 
 - No condescension or paternalism: do not tell readers how they feel or what they usually get wrong.
-- No exclamation marks, filler jokes, rhetorical questions ("Tired of X?"), pet names. Warmth comes from precision.
+- No exclamation marks, filler jokes, rhetorical questions ("Tired of X?"), pet names.
 - **No outcomes presented as done** ("you'll never lose a client again", "you will solve"). Indicative and possible: "you can", "you see", "it gets easier".
 - **No presumptions**: if a sentence could be false for the reader (a past, a context, a problem they may not have), rewrite it as a possibility.
 - **No repeated imperative tasks**: a text that assigns "do this" every day becomes a list of duties.
@@ -68,7 +68,6 @@ Brand rules from `AGENTS.md` still apply (UI language, brand casing, forbidden w
 - **Plain titles**, not jargon, not abstract concepts.
 - **Do not over-cite details**: a detail enters only if it serves, no refrains.
 - **Lengths are governed by the source files**, never by runtime truncation.
-- **Product names and UI labels are chosen by the owner**, never by the agent.
 - **Internal code words** (table names, model names) never leak into user-facing text; use the UI vocabulary from `CONTEXT.md`.
 - **Low-commitment CTAs** ("Try it free") work better than those asking a formal act ("Sign up").
 - **Emails and notifications**: the subject says what happened; the body adds only what the person needs to act.
@@ -100,7 +99,7 @@ Brand rules from `AGENTS.md` still apply (UI language, brand casing, forbidden w
 
 ## 8. Facts
 
-- Every date, number, name, price or rationale comes from the code, the docs, the database or the owner. Nothing from memory, nothing from a screenshot.
+- Where facts come from: `collaboration.md`, section 2.
 - Before publishing, one pass with the only question "which sentence here could be false?".
 
 ## 9. LLM-generated text
@@ -108,8 +107,10 @@ Brand rules from `AGENTS.md` still apply (UI language, brand casing, forbidden w
 - Every claim traces back to the provided material. If the material does not cover something, it is not invented.
 - Distilling means rewriting in the product's voice, never tracing the source.
 - Never reverse the meaning of the source (turning an unfavorable aspect into a "growth opportunity").
-- Adversarial check: a second model looks for claims the material does not support, then a human spot check.
-- An approved sample text, pasted verbatim in the prompt, as the tone reference.
+- **Adversarial check**: a second pass looks for claims the material does not support, wrong attributions and reversed meanings, then a human spot check.
+- **Mechanical check against invention**: a script lists every number and proper name in the generated text that does not appear in the sources; each one is explained or removed.
+- **Primary sources beat secondary ones.** Say which one a claim rests on. Names garbled by a transcription stay as written, with the likely reading in brackets.
+- **Full samples, never cited**: an approved sample text is pasted verbatim in the prompt or issue as the tone reference. An agent told to "remember the approved samples" rebuilds them by ear.
 
 ## 10. Process
 

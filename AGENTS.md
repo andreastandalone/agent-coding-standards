@@ -50,8 +50,6 @@ Only the gate and what is not obvious from `package.json` or its equivalent.
 | `<check>` | The gate. Run after every piece of work. |
 | `<...>` | <visual check, workspace filter, anything an agent would not guess> |
 
-Formatter only on touched files, never on the whole repo.
-
 ## Architecture notes
 
 <Only non-obvious facts: auth model, one-process constraints, caching, what is gated by plan. One short bullet each, linked to its ADR when there is one.>
@@ -64,9 +62,7 @@ Hard-won, and expensive to rediscover. Add to this list when something costs you
 
 ## Rules for AI agents
 
-- **Commits:** free once the work is verified and the gate is green, always with an explicit pathspec (`git commit -m "..." -- <files>`). Never `git add .`, `git add -A` or a bare `git commit`.
-- **Push:** free on branches that do not deploy. Never push to `main` directly (it deploys).
-- **Release and deploy:** only when the owner asks ("publish", "release", "deploy"); that request covers merge, push and deploy in one go. The agent proposes the version, the owner approves it. Never on the agent's initiative: propose it.
+- **Commits, pushes, releases and deploys** follow `docs/git-and-release.md`, sections 2 and 4. Read it before any git work.
 - **Before any risky DB operation**: back up first, then ask. Production config is never touched without instruction.
 - **No new dependency without a written reason** (`docs/dependencies.md`, see `docs/quality-gate.md`).
 - **Search before writing**: reuse or extend what exists; no duplication.
@@ -74,7 +70,7 @@ Hard-won, and expensive to rediscover. Add to this list when something costs you
 - **No unrequested features**, no "while I'm here" changes.
 - **Clarifying questions before coding**, never after. Never silently pick an interpretation.
 - **Pattern Library is mandatory** (if the project has one): every new or changed UI component gets a live specimen there, or it is not done.
-- **CHANGELOG.md** (root, created from `docs/templates/CHANGELOG.md` at the first release): user-facing items only, neutral developer language, every edit shown to the owner before committing.
+- **CHANGELOG.md** (root, created from `docs/templates/CHANGELOG.md` at the first release) follows `docs/git-and-release.md`, section 5.
 
 ## Domain
 

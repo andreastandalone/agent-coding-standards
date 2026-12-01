@@ -1,6 +1,6 @@
 # Tooling
 
-Written rules are not enough: something mechanical must enforce them. Stack-neutral minimum.
+The mechanical half of the rules (`docs/quality-gate.md`): what is already wired in the pack, and the stack-neutral snippets to merge at kickoff.
 
 ## Already in place (no copy needed)
 

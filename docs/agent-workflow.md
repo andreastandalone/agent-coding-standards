@@ -4,10 +4,10 @@
 
 ## 1. Verify before claiming
 
-- **Real state beats memory.** Before saying a feature is missing, a question is open or a credential does not exist: check the code, `git log`, the issues (with comments), memory, every `.env` in the repo (root included). Memory is an index, not the spec.
+- **Real state beats memory.** Before saying a feature is missing, a question is open or a credential does not exist: check the code, `git log`, the issues (with comments), memory, every `.env` in the repo (root included). Memory is only an index: the code and the issues are the spec.
 - **Read issues in full**: `gh issue view N --comments`. Decisions often live in the comments, not in the body.
 - **Before writing plans or handoffs that cite issues or work state**: `gh issue list --state all` plus `ls` of the folders involved. Several sessions work in parallel and the state moves under your feet.
-- **A diff between documents tells what changed in the spec, not what is missing in the app.** Before any list of gaps, check in the repo what is already implemented.
+- **A diff between documents shows what changed in the spec.** What the app is missing is checked in the repo, before any list of gaps.
 - **Before citing a decision**, check it has not been superseded by a newer one.
 - **Before citing an operational flow** ("as you already do with X"), check it exists.
 
@@ -18,7 +18,7 @@
 - **Questions before code, each with a recommended answer.** Within a topic, ask every question the owner can already answer, numbered, each with the answer you recommend, so "yes to all" is a valid reply. Facts come from the code (send a subagent to look); only decisions go to the owner. Answers land in an ADR and the glossary before code is written (skill `grill-with-docs`).
 - **Start from the base, never from the projection.** Downstream decisions (synthesis, final rendering, wording) close after upstream ones (what the section tells, method, surfaces).
 - **When every path converges on a central hole, attack the hole**: produce the central piece, even rough, instead of deciding the frame. Real samples unlock more decisions than any mockup.
-- **Visual decisions close on mockups with real data**, not on options in prose. See `ux-principles.md`.
+- **Visual decisions**: `ux-principles.md`, section 5.
 - **Before a batch of work, show ONE example of the final result that batch enables.** If it does not change the result, the batch is not done.
 - **Do not turn the label of a concept into a mandatory formula.** The name of a slot in a spec describes its function, not the string to write.
 - **The test bench must not shape the artifact.** If you test a sequence of outputs, the final product stays as designed (e.g. every text self-contained), not as it looks in the bench.
@@ -32,11 +32,10 @@
 
 1. Questions and decisions (section 2), written into an ADR and the glossary.
 2. A failing test, then the code, then the gate (`quality-gate.md`).
-3. **Review by fresh agents with no context**, launched without being asked: one against the project's standards, one against what the issue asked for (skill `code-review`). An agent can be wrong and sound certain, in code and in commit messages. Review at each milestone, before building on top.
+3. **Review by fresh agents with no context**, launched without being asked: one against the project's standards, one against what the issue asked for (skill `code-review`). An agent can be wrong and sound certain, in code and in commit messages. Review after every piece of work, before building on top.
 4. One commit per review fix.
 5. Every so often, refactor where `git log` shows the code keeps changing (skill `improve-codebase-architecture`).
-- **A `needs-triage` issue is never executed directly**: "let's do X" on a needs-triage issue means discuss and triage it together. Execute on `ready-for-agent` or after an explicit ok.
-- **"Close" means close**: a resolved issue is closed, not left open as a reference.
+- **Labels, states and closing**: `docs/agents/triage-labels.md` and `docs/agents/issue-tracker.md`.
 - **Coverage gaps found during a task are all recorded** (dedicated issue), even if not solved now.
 
 ## 5. Subagents and delegation
@@ -46,17 +45,13 @@
 - **Never wake a long-running agent for a micro task**: start a fresh one with a short brief.
 - **Every piece of work gets a fresh-agent review** (section 4). Delicate code (parsers, payments, data migrations, media pipelines, access control) also gets a reviewer briefed on that risk.
 - **Before a heavy multi-agent round**, give the owner a cost estimate and ask whether it is worth it.
-- **Subagent output is a lead, not a finding.** Re-read every claim in the source (and in generated output) before reporting it. Check visual results on screen, not in their report.
-- **Full samples, never cited.** When delegating a rewrite, approved sample texts are pasted in full into the prompt or issue: an agent told to "remember the approved samples" rebuilds them by ear.
-- **Never tell an agent to skip part of the writing rules.** Whoever writes text reads ALL of them plus the reference sample.
-- **Adversarial check for generated content**: a second pass looks for claims unsupported by the sources, wrong attributions, reversed meanings. Then a human spot check.
-- **Mechanical check against invention**: a script lists every number and proper name in generated text that does not appear in the sources. The model then explains or removes each one.
-- **Primary sources beat secondary ones.** Say which one a claim rests on. Names garbled by a transcription stay as written, with the likely reading in brackets.
+- **Subagent output is a lead to verify.** Re-read every claim in the source (and in generated output) before reporting it. Check visual results on screen, not in their report.
+- **Delegated writing and generated text** follow `writing-rules.md`, section 9: full samples pasted in the prompt, adversarial and mechanical checks.
 - **Text extraction from documents is mechanical, never by the model.** If a text layer exists (PDF, epub), extract it with a tool; the model only picks ranges and interprets afterwards. Models that "transcribe" pages invent and invert.
 - **LLM-generated text is never committed or shown in the UI** until the owner has seen and approved it.
 - **Prompts written in a language with accents use real accents** (Italian `è`, `più`, never `e'`, `piu'`): models copy the spelling of the prompt.
 - **Simple constants (dates, paths) are written in the body of orchestration scripts**, not passed as arguments that may arrive badly serialized.
-- **One browser verification pass at the end of a round**, not incremental checks.
+- **Browser verification runs once, at the end of a round** (for UI, through the skill `ui-slop-check`), instead of after every small change.
 - **Agent tokens are scoped**: revocable, valid for one environment, allowed to create drafts and proposals the owner approves, nothing else. Stored outside the repo with owner-only permissions, never printed or committed. A 401 means "ask for a new token".
 - **A long, invasive round (a restyle, a migration) runs in its own worktree or clone.** The agents never touch the main clone, push or merge.
 - **Build only what you are working on.** A full build of every package runs on request or before a release.
@@ -81,7 +76,7 @@
 
 ## 8. Handoff
 
-When work continues in a new session, write a handoff with `docs/templates/handoff.md`, built from `git status` and `git log`, under ~2k tokens: where we are, what to read, decisions already taken (not to reopen), open questions for the owner, one next step, what not to do. For several agents in parallel, use `docs/templates/round-brief.md`.
+When work continues in a new session, write a handoff from `docs/templates/handoff.md`, which says how to build it. For several agents in parallel, use `docs/templates/round-brief.md`.
 
 ## 9. Delivery
 

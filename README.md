@@ -1,13 +1,13 @@
 # Starter pack for agent-driven projects
 
-Rules, processes and configuration for projects where most of the code is written by an AI coding agent (Claude Code, Codex and similar). Distilled from several real projects (web apps with frontend, API, database, CI deploy). Only what applies to any project is here: no domain, no names from the source projects, no fixed stack, no aesthetic.
+Rules, processes and configuration for projects where most of the code is written by an AI coding agent (Claude Code, Codex and similar). Distilled from several real projects (web apps with frontend, API, database, CI deploy). It holds only what applies to any project, without domain, project names, fixed stack or aesthetic.
 
 ## Principles behind everything
 
 - **Maximum simplicity.** The minimum solution that solves the problem; no duplication or complication without a reason.
 - **No band-aids.** Fix at the root; a workaround is declared as such, with its cost.
 - **Think laterally.** Before pushing down the obvious road, ask whether the problem can be removed instead of solved.
-- **Instructions are context; the gate enforces.** An agent can ignore a written rule, so every rule a machine can check becomes a lint rule, a test, a type or a CI step (`docs/quality-gate.md`).
+- **The gate enforces what can be checked.** An agent can ignore a written rule, so every rule a machine can check becomes a lint rule, a test, a type or a CI step (`docs/quality-gate.md`).
 - **Verify before claiming.** Real state (code, issues, files, data) always beats memory.
 - **Decisions belong to the owner.** The agent recommends, explains in plain words, then executes on an explicit ok.
 - **Never the em dash** (U+2014), in any text, comment or message.
@@ -44,8 +44,8 @@ docs/                all the rules, read before the matching work
 | `docs/collaboration.md` | How to work with the owner: act or stop, never invent, the owner's material, messages, questions, recommendations | Every agent, every session |
 | `docs/agent-workflow.md` | Verify before claiming, the loop for every piece of work, issues, subagents, parallel sessions, memory, delivery | Every agent, every session |
 | `docs/quality-gate.md` | The gate: one command, each kind of slop and what stops it, dependencies, trustworthy tests, making the wrong thing impossible | Before writing code |
-| `docs/coding-standards.md` | General code rules (same text as the global `coding-standards` skill) | Before writing code |
-| `docs/frontend-standards.md` | UI/CSS rules and AI slop tells (same text as the global `frontend-standards` skill) | Before UI work |
+| `docs/coding-standards.md` | General code rules | Before writing code |
+| `docs/frontend-standards.md` | UI/CSS rules and AI slop tells | Before UI work |
 | `docs/ux-principles.md` | Product and UX rules: mobile, consistency, redesigns, mockups, flows, gating | Before designing or changing a surface |
 | `docs/writing-rules.md` | Every text a person reads: banned constructions, tone, product and marketing copy, i18n, LLM text | Before writing copy |
 | `docs/git-and-release.md` | Branches, commits, releases, CHANGELOG, migrations, production safety, deploy, secrets, public repositories | Before git, deploy, DB work |
@@ -55,7 +55,7 @@ docs/                all the rules, read before the matching work
 
 ## Left out on purpose
 
-- **Copies of our own skills**: `coding-standards` and `frontend-standards` live in `~/.claude/skills/` with the same text as `docs/`; in a project the docs are the source.
+- **Skill copies of the standards**: in a project the docs are the source. If you also keep `coding-standards` or `frontend-standards` as global skills, copy the doc text into them.
 - **Project memory file**: the agent's native memory covers preferences; project traps go into the Working notes of `AGENTS.md`, general ones into `docs/engineering-lessons.md`, decisions into ADRs.
 - **Stack-specific tooling** (fixed ports, workspace filters, framework plugins): added at kickoff once the stack is chosen.
 - **Aesthetics**: fonts, palettes and brand belong to each project's design system. The pack only bans the patterns that read as machine-made (`docs/frontend-standards.md`, section 8).

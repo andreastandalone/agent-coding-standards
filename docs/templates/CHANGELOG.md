@@ -1,6 +1,6 @@
 # Changelog
 
-User-facing changes only, neutral developer language, one short line per item. Every edit is approved by the owner before committing.
+Rules: `docs/git-and-release.md`, section 5.
 
 ## [Unreleased]
 

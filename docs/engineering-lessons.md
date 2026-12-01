@@ -17,8 +17,7 @@
 - **Generated files are never edited by hand**: fix the source and regenerate. If the generator is out of sync with the committed format (huge churn for a typo), reconcile the generator first.
 - **Dynamic keys (i18n, config) built at runtime are not found by a literal grep**: never remove "unused" keys on grep alone, and never force dynamic keys with a cast; use explicit typed maps.
 - **Tools blocked by the agent environment** (security classifier, permission rules) stay blocked: do not retry variants, ask for an interactive session or explicit credentials.
-- **Edit files with the editor tool, not `sed` or a scripted string replace.** A replace that does not match is a silent no-op; the editor tool errors. Note that it may trim a trailing space from the replacement: end on a letter.
-- **`check | tail && git commit` commits a red gate**: `&&` sees the exit code of `tail`. Run the gate unpiped, or capture its output to a file and test `$?`.
+- **Edit files with the editor tool, not `sed` or a scripted string replace.** A replace that does not match is a silent no-op; the editor tool errors. It may trim a trailing space from the replacement: end on a letter.
 - **Format once, before the gate, not after every edit**: the formatter rewrites the text your next edit is trying to match.
 - **`tsc -b` can report success while skipping files it considers up to date.** If the result looks too clean after adding files, rerun with `--force`.
 - **A build-time substitution is checked in the built bundle** (grep it): an env read that typechecks and works in dev can be silently `undefined` in the shipped app.
@@ -41,7 +40,6 @@
 - **Shareable public URLs are permanent.** Rotating a link to revoke old copies makes the owner's own link unquotable. Revoke with a separate mechanism.
 - **Hard delete with self-referencing foreign keys (no ON DELETE)**: delete dependents first, recursively, in every hard-delete path; bulk trash/restore includes the dependents too.
 - **User preferences**: in the auth account metadata only what the server needs or must live in the token and changes rarely (language); everything else (theme, frequent UI prefs) in a dedicated table. Writing to auth metadata refreshes the session and fires auth events on every change.
-- **Client-side cached content** (localStorage, stale-while-revalidate): every deploy that changes it bumps the cache version.
 - **Streaming many remote objects into an archive: one stream at a time**, awaiting its drain before the next. Every piped stream needs an error handler.
 - **Polling goes through one shared hook** that pauses in hidden tabs and refreshes on return. A live view that must catch up refetches unconditionally on every tick and on `visibilitychange`.
 
@@ -69,10 +67,8 @@
 - **Tuning weights on few real cases**: a signal that never fires cannot be tuned; it stays at zero weight, documented, until data arrives. Evaluate interactions between weights, not one at a time; validate an offline replica by reproducing the current score exactly, then prefer the minimal change.
 - **Tests that wipe data are locked to the test database three times** (`quality-gate.md`, section 5). Hundreds of deadlocked or failing tests at once mean "wrong database" until proven otherwise.
 - **Never read a member off a dynamic import** (`(await import('pkg')).X`): dead-code tools then count every export of that package as used.
-- **A runner that matches no test files may exit 0.** "0 files" is a broken script, not an empty suite: pass explicit globs.
 - **A race test through an in-process harness may never race.** Drive the service directly with many concurrent calls, warm the connection pool first, and remove the guard to see the test fail.
 - **UI tests type key by key.** Filling a field in one event never passes through a half-typed or emptied value, where input bugs live. Assert on visible text lines, not on substrings of `textContent` (it runs separate cells together).
-- **UI tests never sleep a fixed time**: wait for a condition, and on timeout fail with the last value read.
 - **Playwright and relative fetches**: a page loaded from a file has no origin; serve it, or route a fake origin.
 
 ## Frontend behavior
@@ -106,7 +102,7 @@
 ## Assets, media, email
 
 - **Icons and social preview images are flattened onto a solid ground.** iOS and link scrapers paint transparency white.
-- **Never transcode user media unless the product explicitly allows it.** Optimize how bytes move (stream to storage, chunked, resumable), never what the bytes are.
+- **Never transcode user media unless the product explicitly allows it.** Optimize the transfer (stream to storage, chunked, resumable) and leave the content untouched.
 - **User-uploaded non-media files are served as forced downloads** (`Content-Disposition: attachment` plus `nosniff`).
 - **Protected media through short-lived, resource-scoped passes**, not session tokens, so raw URLs cannot be shared.
 - **Object storage buckets need a CORS rule** for every origin that fetches in CORS mode; a new bucket or origin without it breaks silently.
@@ -117,7 +113,6 @@
 
 - Parameterized SQL everywhere, no string interpolation.
 - Sanitize user-supplied HTML before persisting it.
-- Validate at the boundaries (input, API, DB, external services); trust data inside the core.
 - Rate-limit public write endpoints per IP.
 - Session or token state that gates UI is reconciled from a live `/me`, never from the token alone (it goes stale).
 - **A server client with elevated privileges bypasses row-level security**: in server endpoints, enforce ownership in the query (`user_id = <current user>` besides the resource id), or a user reads or writes others' data by passing an id.
@@ -193,18 +188,12 @@
 - **Nested join queries (embeds) are not validated by the type checker**: verify them in the app with real data.
 - **New tables in `public` get no Data API access by default** (since 30 October 2026). Every migration that creates a table grants access in the same file: `authenticated` and `service_role` for CRUD, `anon` only `select` and only if the table is public. Without it: "permission denied".
 
-## SQLite
-
-- **WAL mode**: backups include the `-wal` and `-shm` sidecars, or checkpoint first (`PRAGMA wal_checkpoint(TRUNCATE)`).
-- **No `ALTER COLUMN`**: table rebuilds must include every column added later.
-
 ## Nginx
 
 - **`try_files` for the SPA fallback means the backend never sees those routes.** Routes whose HTML the backend must modify (OG tags, injection) need their own `proxy_pass` block.
 - **Trailing slash**: if the prerender writes `<path>/index.html`, `$uri/` triggers a 301 to `<path>/`. Serve the file without redirect (`try_files $uri $uri/index.html /index.html`) and keep sitemap and canonical URLs consistent.
 - **Conditional headers on SPA routes**: `map` on `$request_uri`, not `$uri` (which `try_files` rewrites).
 - **The first request after `nginx -s reload` may still be served by an old worker** with the old config. Wait a second before verifying.
-- **Config files in the repo are not applied by a sync-and-restart deploy**: check how they reach the server (e.g. copy plus manual reload).
 
 ## PM2
 

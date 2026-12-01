@@ -20,7 +20,7 @@
 - **One setup command** takes a fresh clone to a green gate: dependencies, env file, databases, migrations, seed data, pinned agent skills, then the gate itself. It is safe to re-run (never overwrites the env file, never empties a database) and every step says what to check if it fails. The same script serves people and agents, so two setups cannot drift.
 - **Exceptions live next to the rule**, one file or one path at a time, each with its reason. Never a global switch-off.
 - **CI reruns the gate in check-only mode** (formatter in `--check` mode, never writing), then `git diff --exit-code`: a file the gate would change fails the run.
-- **Deploy the exact commit that passed the gate**, never "the latest main": a good push followed at once by a broken one would otherwise ship the second.
+- **The deploy ships the exact commit that passed the gate** (`git-and-release.md`, section 9).
 
 ## 2. Each kind of slop, and what stops it
 
@@ -33,7 +33,7 @@
 | Invented or hijacked packages | A written reason per package, checked by a test, and a minimum release age (section 4). |
 | Tests that check nothing | Every new test is seen failing before it is trusted (section 5). |
 | Untested code | Coverage measured per file, with a floor (section 5). |
-| Almost-right code | A review by a fresh agent, with no context, after every piece of work (section 7). |
+| Almost-right code | A review by a fresh agent, with no context, after every piece of work (`agent-workflow.md`, section 4). |
 | Security holes | The rule lives in one function, lint bans going around it, a test enumerates every entry point (section 6). |
 | Ignored conventions | A test that scans the source for the forbidden pattern (section 3). |
 | Decisions nobody wrote | Questions before code, then an ADR and the glossary (`docs/agents/domain.md`). |
@@ -43,7 +43,7 @@
 A linter reads one file at a time. Rules that hold for the repository as a whole get a check of their own in the gate.
 
 - **Dead code**: an export nobody imports, a file nothing reaches, a dependency nothing uses. For JS/TS: `knip`; other stacks have an equivalent. `noUnusedLocals` only sees one file. Files started by scripts, containers or by hand are declared as entry points, each with its reason.
-- **Doc links**: a script checks relative Markdown links, `docs/...` paths mentioned in plain text or code comments (not only real links), and that every ADR appears in the ADR index. An index kept current by discipline drifts; a checked one does not. Agents read these docs every session, so a stale reference costs a whole cycle.
+- **Doc links**: a script checks relative Markdown links, `docs/...` paths mentioned in plain text or code comments (not only real links), and that every ADR appears in the ADR index. Indexes kept current by hand drift, so the script checks them. Agents read these docs every session, so a stale reference costs a whole cycle.
 - **Convention scans**: when a rule says "X only happens in file Y" (conversions, raw SQL, direct table access, env reads), a test scans the source and names every file and line that breaks it. Say in the test what it cannot see (for example a constant that hides the pattern), so a review covers the rest.
 - **Exhaustive lists checked against the real registry**: when a test must cover every route, tool, command or table, it keeps an explicit list, and a second test compares that list with what the app actually registers. Adding an item without covering it fails the gate; nobody has to remember.
 
@@ -62,7 +62,7 @@ A linter reads one file at a time. Rules that hold for the repository as a whole
 - **Coverage per file, not in total.** A total lets a well-tested module hide one nobody tests. Default floor: 90% of lines and functions. A file that no test loads counts as zero, not as absent.
 - **Exceptions to the floor can only go up.** They live in one baseline file, each with its current numbers and its reason. The gate fails if the file drops below its numbers, and asks to raise the entry when it improves; at the floor the entry is deleted.
 - **Coverage does not say a test asserts anything.** That is what watching it fail is for.
-- **A test that matches no files is a broken script**, not an empty suite: some runners exit 0 when a glob matches nothing.
+- **A test run that matches no files means a broken script**: some runners exit 0 when a glob matches nothing.
 - **Tests that wipe data are locked to the test database** three times: the test runner forces the test environment, the app reads a separate test database variable and fails if it is missing, and the wiping helper refuses to run outside the test environment. A mass of deadlocks or unexpected failures means "wrong database" until proven otherwise.
 - **Performance tests check plans and query counts, never timings.** The number of queries stays the same for 5 rows and for 50 (catches N+1); the planner uses the expected indexes. Seed realistic, varied data: an empty or uniform table makes every assertion vacuous.
 - **Never a fixed sleep in a test.** Wait for a condition, and on timeout fail with the last value seen.
@@ -81,13 +81,7 @@ Types can carry the rule too: a value that only the checking function can create
 
 ## 7. The loop for every piece of work
 
-1. **The issue says how it will be proven**, not only what to build: "a regression test proven red on the current code; the gate green".
-2. **Questions before code.** The agent asks every question it can, numbered, each with the answer it recommends, so "yes to all" is a valid reply. Facts it finds in the code itself; it asks the owner only for decisions. Answers go into an ADR and the glossary before code is written.
-3. **A failing test, then the code, then the gate.**
-4. **Review by fresh agents with no context**, launched by the working agent without being asked: one against the project's standards, one against what the issue asked for. An agent can be wrong and sound certain, in code and in commit messages.
-5. **One commit per review fix**, then merge.
-
-Every so often, **refactor where the history says it hurts**: look at the files and areas that keep changing in `git log`, propose refactorings there (problem, solution, before and after), pick one, decide it with questions and an ADR.
+Questions, a failing test, the code, the gate, a fresh-agent review, one commit per fix: `agent-workflow.md`, section 4.
 
 ## 8. Defaults to confirm at kickoff
 
@@ -97,6 +91,7 @@ These numbers are starting points. The owner confirms or changes them at kickoff
 |---|---|
 | Lines per file | 300 |
 | Lines per function | 120 |
+| Imports per file | 15 |
 | Coverage floor, per file | 90% lines and functions |
 | Package minimum release age | 7 days |
 | Warnings | fail |

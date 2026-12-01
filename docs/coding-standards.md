@@ -2,7 +2,7 @@
 
 > General rules for writing code that is clean, efficient, readable by both humans and agents, and easy to maintain. Meant to apply to any project and any language, new or already started. It takes precedence over default behavior. For UI work (CSS, components, typography) ALSO read the companion `frontend-standards` document/skill.
 
-Guiding principle: code is written once and read a hundred times. Optimize for readability and maintainability, not for the rush of the moment.
+Guiding principle: code is read far more often than it is written, so readability and maintainability come first.
 
 ## 1. Think before coding
 
