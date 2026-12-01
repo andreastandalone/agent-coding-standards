@@ -3,6 +3,8 @@
 #   1. lint-staged: ESLint and Stylelint on staged files only (config in package.json)
 #   2. optional: every NEW component appears in the Pattern Library
 #   3. optional: backend tests when backend files are staged (set BACKEND_DIR and BACKEND_TEST)
+#   4. motion and zoom: a staged stylesheet with animations has a prefers-reduced-motion block;
+#      no staged HTML or template blocks zoom in the viewport meta
 # Escape hatch for 2: put the marker `pattern-exempt` in the component file.
 # Never bypass with --no-verify; CI runs the same lint anyway.
 #
@@ -45,6 +47,20 @@ fi
 if [ -n "$BACKEND_DIR" ] && [ -n "$BACKEND_TEST" ] && git diff --cached --name-only -- "$BACKEND_DIR" | grep -q .; then
   (cd "$root" && sh -c "$BACKEND_TEST") || fail=1
 fi
+
+# 4. Reduced motion and zoom (docs/standards/frontend-standards.md, sections 5 and 8)
+for f in $(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(css|scss)$'); do
+  if git show ":$f" | grep -qE '@keyframes|animation:' && ! git show ":$f" | grep -qF 'prefers-reduced-motion'; then
+    echo "✗ $f animates without a prefers-reduced-motion alternative."
+    fail=1
+  fi
+done
+for f in $(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(html|jsx|tsx|vue|svelte|astro)$'); do
+  if git show ":$f" | grep -qE 'user-scalable *= *(no|0)|maximum-scale *= *1([^.0-9]|$)'; then
+    echo "✗ $f blocks zoom in the viewport meta: remove user-scalable=no / maximum-scale=1."
+    fail=1
+  fi
+done
 
 [ "$fail" -ne 0 ] && { echo "commit blocked: fix the above."; exit 1; }
 exit 0

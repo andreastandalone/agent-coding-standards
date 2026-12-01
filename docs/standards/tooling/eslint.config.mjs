@@ -7,6 +7,7 @@
 // touching one of them still means cleaning it (docs/standards/frontend-standards.md, section 11). Drop a file
 // from the list once it is clean.
 import react from 'eslint-plugin-react'; // only for react/jsx-no-undef; drop both if not React
+import jsxA11y from 'eslint-plugin-jsx-a11y'; // accessibility in JSX; drop if not React
 
 const DEBT = [
   // 'src/components/Legacy.tsx',
@@ -30,13 +31,26 @@ const utilityTells = [
   },
 ];
 
-const restricted = [inlineStyle, ...utilityTells];
+// Sketchy SVG: turbulence and displacement filters, sketch-style class names.
+const svgTells = [
+  {
+    selector: 'JSXOpeningElement[name.name=/^(feTurbulence|feDisplacementMap)$/]',
+    message: 'AI slop tell: paper-grain or sketchy SVG filter. See docs/standards/frontend-standards.md, section 8.',
+  },
+  {
+    selector: 'Literal[value=/(^|\\s)[a-z-]*(sketch|doodle|wavy)[a-z-]*(\\s|$)/]',
+    message: 'AI slop tell: sketch-style illustration. No illustration beats a crude one. See docs/standards/frontend-standards.md, section 8.',
+  },
+];
+
+const restricted = [inlineStyle, ...utilityTells, ...svgTells];
 
 export default [
   {
     // .claude/** holds agent worktrees: linting them doubles every error.
     ignores: ['**/dist/**', '**/build/**', '**/node_modules/**', '**/*.d.ts', '.claude/**'],
   },
+  jsxA11y.flatConfigs.recommended,
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
     plugins: { react },
@@ -45,6 +59,8 @@ export default [
       // An undefined name in JSX only breaks at render time: catch it here.
       'no-undef': 'error', // turn off for TS files if typescript-eslint already checks it
       'react/jsx-no-undef': 'error',
+      // On top of jsx-a11y recommended: link text that means nothing alone ("click here").
+      'jsx-a11y/anchor-ambiguous-text': 'error',
       // Complexity limits (defaults from docs/standards/quality-gate.md, section 8).
       'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }],
       'max-lines-per-function': ['error', { max: 120, skipBlankLines: true, skipComments: true }],

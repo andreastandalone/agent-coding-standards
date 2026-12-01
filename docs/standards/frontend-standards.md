@@ -75,7 +75,10 @@ The practical test, every time: *does it repeat, or does it need to stay consist
 - **Unitless `line-height`** (e.g. `1.5`): it scales in proportion to the font size.
 - **Font families from the design system** (tokens), kept to a small number; no font families hand-written in components.
 - **Hierarchy** built from the scale (size and weight), not from random values.
-- **Readability:** keep long-form line length contained (about 45 to 75 characters); ensure sufficient contrast; do not go below a readable size for body text.
+- **Readability:** keep long-form line length contained (about 45 to 75 characters, `max-width` in `ch`); ensure sufficient contrast; body text at 16px, never below 14px even on mobile.
+- **App UI uses a fixed rem scale.** Fluid `clamp()` sizes are for marketing headings only, with a maximum of 6rem.
+- **Web fonts**: `font-display: swap` (or `optional`), a fallback with matched metrics, preload only the critical weight, load only the weights in use.
+- **Never block zoom** (`user-scalable=no`, `maximum-scale=1`): the layout holds at 200%.
 
 ## 6. Components (React and similar)
 
@@ -83,6 +86,9 @@ The practical test, every time: *does it repeat, or does it need to stay consist
 - Static styles go in the component's CSS module. Dynamic values go through CSS variables (`style={{ '--x': v }}`) or are written at runtime to element refs (e.g. an animation loop). Never put static styling logic inline.
 - Typed props; no props or configurability that were not requested.
 - Use an id only when JS or tests need it, never for styling.
+- **Motion timing**: 100 to 150ms for feedback, 200 to 300ms for state changes, 300 to 500ms for layout changes (150 to 250ms in app UI); an exit takes about 75% of its entry; ease-out curves (quart, quint, expo). Animation never blocks interaction. `will-change` only on an animation that is about to run.
+- **Images and media** carry `width` and `height` or `aspect-ratio` (no layout shift), use `srcset`, and are lazy-loaded only below the fold.
+- **Hover is never the only way** to reach a function: touch devices have none. Detect input with `@media (hover)` and `(pointer)`, not with the screen width.
 - 🛑 **FUNDAMENTAL: keep the Pattern Library in sync.** If the project maintains a pattern library / component gallery (a page showcasing the shared UI primitives), every time you create a new component OR modify an existing one you MUST update that gallery with a live example of its variants and states. That gallery is the single source of truth for what already exists: keeping it complete and current is what makes "reuse before you create" actually work. A new or changed component not reflected there does not count as done.
 
 ## 7. Inherited utility-first stacks (Tailwind, shadcn and similar)
@@ -114,33 +120,40 @@ Patterns that make an interface read as "an AI made this", whatever the brand. T
 
 ### Enforced by lint
 
-`docs/standards/tooling/stylelint-ai-slop.json`, and the ESLint snippet for utility classes:
+`docs/standards/tooling/stylelint-ai-slop.json`, and the ESLint snippet for utility classes and SVG:
 
 - **Side-stripe borders**: `border-left` or `border-right` wider than 1px as a colored accent on cards, list items, callouts or alerts. Worse on a rounded card, where the stripe fights the corners. Use a full border, a background tint, a leading icon, or nothing.
 - **Gradient text**: `background-clip: text` over a gradient, often on headings and metrics. Solid color; emphasis through weight or size.
 - **Over-rounded containers**: a radius of 24px or more on cards, sections or inputs. Cards stop at 12 to 16px; a full pill is fine for tags and buttons.
 - **Arbitrary z-index** (`999`, `9999`): a named z-index scale in the tokens (dropdown, sticky, backdrop, modal, toast, tooltip).
 - **Decorative stripe backgrounds** (`repeating-linear-gradient`).
-- **Glass by default**: `backdrop-filter: blur()` needs a justified disable comment.
+- **Glass by default**: `backdrop-filter: blur()` needs a justified disable comment. Rare and purposeful, it is fine.
 - **Warm-neutral token names** (`--cream`, `--sand`, `--beige`, `--paper`, `--parchment`, `--linen`, `--ivory`, `--bone`, `--wheat`): the name is already the tell.
-- **Bounce or elastic easing** (a `cubic-bezier` that overshoots): real objects decelerate. Use an exponential ease-out.
+- **Bounce or elastic easing** (a `cubic-bezier` that overshoots): it looks dated and draws attention to the animation itself. Use an ease-out quart, quint or expo.
 - **Justified text**: uneven word spacing. Left-aligned body text.
 - **Crushed letter spacing**: tighter than `-0.04em`. Tighten display type optically, never until letters touch.
-- **Animating layout properties** (`width`, `height`, `padding`, `margin`, `top`, `left`): use `transform` and `opacity`, or `grid-template-rows` for height.
+- **Animating layout properties** (`width`, `height`, `padding`, `margin`, `top`, `left`, or `transition: all`): they reflow the page. Prefer `transform` and `opacity`, `grid-template-rows` for height; blur, filters, clip-path and shadows are fine on small areas.
+- **Sketchy SVG**: `feTurbulence` or `feDisplacementMap` filters, class names like `sketch`, `doodle`, `wavy`.
+- **Removed focus outline** (`outline: none`) without a visible replacement, and **blocked zoom** in the viewport meta (pre-commit).
 
 ### Checked in review: layout and components
 
 - **Cards inside cards.** Flatten with spacing, type and dividers.
 - **Cards as the default container.** A card only when the content is distinct and actionable; otherwise spacing and alignment.
 - **Identical card grids**: same-sized cards with icon, heading and text, repeated.
+- **Every section built the same way**: same structure, same rhythm, top to bottom.
 - **Icon tile above a heading**: a small rounded square holding an icon, stacked over the title. Put the icon beside the heading, or in the flow without its own box.
 - **The hero-metric template**: big number, small label, supporting stats, gradient accent.
 - **A hero eyebrow or pill chip**: a tiny uppercase tracked label (or a pill) right above an oversized headline.
 - **Repeated section kickers**: a tiny uppercase tracked label above every section heading.
 - **Numbered section markers** (01, 02, 03) as section scaffolding. Numbers only on a real sequence the reader needs.
-- **A hairline border and a wide soft shadow** on the same element: pick one.
+- **A hairline border and a wide soft shadow** (blur of 16px or more) on the same element: pick one; a shadow on its own stays at 8px of blur or less.
 - **Monotonous spacing**: the same gap everywhere. Tight inside groups, generous between sections.
-- **An oversized hero headline**: a full sentence at display size that fills the viewport. Long headlines go smaller.
+- **An oversized hero headline**: a full sentence at display size that fills the viewport, or a display size above 6rem. Long headlines go smaller.
+- **Decorative metrics**: a big number that shows no real data.
+- **Images missing where the content calls for them**, replaced by generic cards, emoji, fake metrics or decorative panels; **guessed stock image URLs**, which often break.
+- **Mixed icon sets** on one surface.
+- **A spinner in the middle of content** where a skeleton would keep the layout.
 - **Image hover transforms**: images that scale or rotate on hover.
 - **Hand-drawn or sketchy SVG illustrations**, paper-grain and turbulence filters: no illustration beats a crude one.
 - **A modal as the first idea**: try inline and progressive options first.
@@ -150,7 +163,8 @@ Patterns that make an interface read as "an AI made this", whatever the brand. T
 ### Checked in review: color and theme
 
 - **A cream, sand or beige page background**: the warm near-white chosen by reflex. Use the palette's own neutral, or a true off-white.
-- **The AI palette**: purple-to-violet gradients, cyan on dark.
+- **The AI palette**: purple-to-blue or cyan-to-purple gradients, neon accents on dark.
+- **Neutrals tinted warm or cool by reflex**: a tint comes from the brand's own hue, if any.
 - **Dark mode with glowing accents**: colored shadows and glows on a dark background as the default "cool" look.
 - **Full-saturation accents on inactive states.**
 - **Gray text on a colored background**: use a darker shade of the background's own hue.
@@ -159,17 +173,20 @@ Patterns that make an interface read as "an AI made this", whatever the brand. T
 
 For new choices only; the design system's fonts and scale always win.
 
-- **The reflex font**: faces every generator picks (Inter, Roboto, Geist, Fraunces, Space Grotesk, Plus Jakarta Sans, DM Sans, IBM Plex, Playfair, Instrument Serif and the like). Choose on purpose.
+- **The reflex font on brand surfaces** (landing, marketing): faces every generator picks (Inter, Roboto, Geist, Fraunces, Space Grotesk, Plus Jakarta Sans, DM Sans, IBM Plex, Playfair, Instrument Serif and the like). Choose on purpose. App UI may use a familiar sans or the system stack.
 - **An oversized italic serif headline** as the hero, outside an editorial context.
 - **Flat hierarchy**: sizes too close together; aim for at least a 1.25 ratio between steps on brand pages.
 - **Display fonts in UI labels, buttons and data.**
+- **More than three font families**, or two similar but different faces paired (two geometric sans).
+- **Paragraph spacing and first-line indent together**: pick one.
 - **Monospace as shorthand for "technical"** when the product is not.
 - **All-caps body text**, and wide tracking (above `0.05em`) on anything but short uppercase labels.
 
 ### Checked in review: motion
 
 - **Motion that conveys no state**: motion is for state change, feedback, loading and reveal.
-- **The same entrance animation on every section.** Each reveal fits what it reveals.
+- **The same entrance animation on every section**, or whole sections fading in on scroll. Stagger only sibling items (cards in a grid, list rows), about 500ms in total.
+- **Feedback animations longer than 500ms.**
 - **Content hidden until a reveal animation fires**: it never fires in hidden tabs and headless renderers, and the section ships blank. Reveals enhance content that is already visible.
 - **An animation without a `prefers-reduced-motion` alternative.**
 - **Orchestrated page-load sequences in app UI**: the user is there for a task.
@@ -179,9 +196,10 @@ For new choices only; the design system's fonts and scale always win.
 - **Low contrast**: below 4.5:1 for body text, 3:1 for large text, placeholders included.
 - **Lines longer than about 75 characters** in prose.
 - **Line height below 1.3** on multi-line text.
-- **Body text below 14px** (16px ideal).
+- **Body text below 16px** (14px is the floor on mobile).
 - **Text flush against a border, a colored box or the viewport edge**: at least 12 to 16px inside bordered or colored containers, 16px from the viewport.
 - **Skipped heading levels** (an `h1` then an `h3`).
+- **Fixed widths on text containers and buttons**: translations run 30 to 40% longer.
 - **Broken or placeholder images.**
 - **Content overflowing its container** at some width: check headings at every breakpoint.
 - **Menus, tooltips and popovers clipped** by an `overflow: hidden` ancestor: use the native popover or dialog, or `position: fixed` (`engineering-lessons.md`, Frontend behavior).

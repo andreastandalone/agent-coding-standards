@@ -12,6 +12,7 @@
   },
   "devDependencies": {
     "eslint": "<exact version>",
+    "eslint-plugin-jsx-a11y": "<exact version>",
     "eslint-plugin-react": "<exact version>",
     "knip": "<exact version>",
     "lint-staged": "<exact version>",

@@ -72,10 +72,12 @@ Brand rules from `AGENTS.md` still apply (UI language, brand casing, forbidden w
 - **Low-commitment CTAs** ("Try it free") work better than those asking a formal act ("Sign up").
 - **Emails and notifications**: the subject says what happened; the body adds only what the person needs to act.
 - **Manuals and product tours**: factual, "go here to do X", no marketing claims.
+- **No intro that repeats the heading**, and no "click here": link text makes sense on its own.
+- **Error messages say what happened, why, and how to fix it**, without blaming the person and without jokes. "Delete" when it is permanent, "Remove" when it can be undone; say the count ("Delete 5 items").
 - **Say dependencies out loud**: a control that works only under a condition says so ("Works only when sync is on").
 - **Buttons say what will happen**: verb and object ("Save changes", "Delete project"), not "OK" or "Yes".
 - **Tooltips and the manual come from one source**, so they never disagree.
-- **Copy tells of generated text** (on top of sections 1 and 2): "X theater" phrases and whimsical loading messages ("Herding pixels"). Name the specific thing instead.
+- **Copy tells of generated text** (on top of sections 1 and 2): "X theater" and "actually X" phrases, and whimsical loading messages ("Herding pixels"). Name the specific thing instead.
 
 ## 6. Marketing pages
 

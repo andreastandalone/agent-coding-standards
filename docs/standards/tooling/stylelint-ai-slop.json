@@ -4,6 +4,7 @@
       {
         "/^border-(left|right|inline-start|inline-end)(-width)?$/": [
           "/(^|\\s)([2-9]|[1-9]\\d+)(\\.\\d+)?px/",
+          "/(^|\\s)(0?\\.[1-9]\\d*|[1-9](\\.\\d+)?)(r?em)/",
           "/(^|\\s)(medium|thick)(\\s|$)/"
         ],
         "/^(-webkit-)?background-clip$/": [
@@ -27,14 +28,22 @@
           "justify"
         ],
         "letter-spacing": [
-          "/^-0\\.(0[5-9]|[1-9])/"
+          "/^-0\\.(0(4[1-9]|[5-9])|[1-9])/",
+          "/^-\\d*\\.?\\d+px/"
         ],
         "/^transition(-property)?$/": [
-          "/(^|[\\s,])(width|height|padding|margin|top|left|right|bottom|max-height|max-width)(\\s|,|$)/"
+          "/(^|[\\s,])(all|width|height|padding|margin|top|left|right|bottom|max-height|max-width)(\\s|,|$)/"
+        ],
+        "/^outline(-style)?$/": [
+          "none",
+          "/^0(px)?$/"
+        ],
+        "font-size": [
+          "/clamp\\([^)]*,\\s*((6\\.\\d*[1-9])|[7-9](\\.\\d+)?|\\d{2,}(\\.\\d+)?)rem\\s*\\)/"
         ]
       },
       {
-        "message": "AI slop tell: side-stripe border, gradient text, over-rounding, arbitrary z-index, glass by default, bounce easing, justified text, crushed tracking or animated layout. See docs/standards/frontend-standards.md, section 8. A deliberate exception gets /* stylelint-disable-line declaration-property-value-disallowed-list -- <reason> */"
+        "message": "AI slop tell or accessibility break (side stripe, gradient text, over-rounding, arbitrary z-index, glass, bounce, justified text, crushed tracking, animated layout, removed outline, hero above 6rem). See docs/standards/frontend-standards.md, section 8. A deliberate exception gets /* stylelint-disable-line declaration-property-value-disallowed-list -- <reason> */"
       }
     ],
     "function-disallowed-list": [

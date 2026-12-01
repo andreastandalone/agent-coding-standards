@@ -12,11 +12,11 @@ The project's design system wins. A tell the design system has adopted on purpos
 ## Steps
 
 1. **Run the lint** on the touched files (Stylelint and ESLint, as wired in the project). Fix every slop finding, or add a disable comment with the reason when the design system requires it. Never a bare disable.
-2. **Look at the result.** Open every page where the change appears and take screenshots at a desktop width and a mobile width, in every theme the app has. Read the screenshots; a green lint is not enough.
+2. **Look at the result.** Open every page where the change appears and take screenshots at a desktop width and a mobile width, in every theme the app has. Long pages are inspected section by section. Judge the screenshots yourself before looking at the lint again, so its silence does not anchor you: a clean lint proves nothing.
 3. **Walk section 8, group by group** (layout and components, color and theme, typography, motion, quality, copy), against the screenshots and the code. For each group, note what you found, or "clean".
 4. **Apply the test**: could someone say "an AI made that" without hesitating? For app UI: would a user fluent in the best tools of the category trust it? If yes, find what gives it away and fix that first.
 5. **Fix, then repeat steps 2 to 4** until the screenshots pass.
-6. **Report in a few lines**: what you fixed, any exception you kept and why, anything that needs the owner's decision (a font, a color, a brand choice).
+6. **Report in a few lines**: what you fixed, any exception you kept and why, anything that needs the owner's decision (a font, a color, a brand choice). Rank what is left by severity: would a user contact support over it? Report only defects you can point at on a screenshot or in the code.
 
 ## Do not
 
