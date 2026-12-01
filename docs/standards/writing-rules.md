@@ -14,7 +14,7 @@ Brand rules from `AGENTS.md` still apply (UI language, brand casing, forbidden w
 - **No opening by denial**: do not introduce a concept by negating another.
 - **No conversation residue.** A text describes the final state, never how it was reached. Test every sentence: would it be there if someone who knows only the final state wrote the text from scratch? Two cases:
   - *Echo of a correction*: told that the product does X and not Y, write "it does X". "It does X but not Y" leaves Y in the reader's mind as a lack.
-  - *Self-denunciation*: limits, defects and caveats of the work go to the owner in chat, all of them. Public texts leave them out, unless a reader who does not know would make a costly mistake (a system requirement); the owner decides those.
+  - *Self-denunciation*: limits, defects and caveats of the work go to the owner in chat, all of them. Test for a public text: does the sentence help the reader use the thing, or does it cover the writer? A reader who without it would make a costly mistake (a system requirement) needs it, and the owner decides those; everything else goes.
 - **No slogan cadence**: two short mirrored beats read as an ad before the meaning. No mirrored sentences ("You see X. They see Y."), no chiasmus, no rhythmic triplets built for sound.
 - **No "no X, no Y" pairs** and no "and nothing else" closers.
 - **No empty aphorisms**: the "deep" sentence that, reread, says nothing operational.

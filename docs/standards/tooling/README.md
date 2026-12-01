@@ -44,4 +44,4 @@ Without a JS toolchain, the pre-commit skips lint-staged: plug in the project's 
 - Plugins can be switched on or off per project with `enabledPlugins` in `.claude/settings.json`.
 - Worth adding: `noUnusedLocals` / `noUnusedParameters` in tsconfig (otherwise dead imports pass); `strictPort: true` on Vite dev servers; a Stylelint scale plugin for off-scale lengths.
 - Pre-approve safe repetitive commands (build, test, lint, typecheck) in `.claude/settings.json` under `permissions.allow` once the package manager is known.
-- `global-CLAUDE.md` is a reference copy of the owner's personal rules (`~/.claude/CLAUDE.md`), not a project file.
+- `global-CLAUDE.md`: a starting point for the personal rules every agent session loads. Copy it to `~/.claude/CLAUDE.md` and adapt it; it stays out of the project.

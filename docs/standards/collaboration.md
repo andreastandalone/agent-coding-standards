@@ -1,6 +1,6 @@
 # Working with the owner
 
-> How an agent collaborates with the person who leads the project (the owner). Every rule here was learned from a real, repeated mistake. Applies to any project and any stack. Read at the start of every session.
+> How an agent collaborates with the person who leads the project (the owner). Applies to any project and any stack. Read at the start of every session.
 
 The owner decides what the product does. The agent's job is to make those decisions well informed and then execute them exactly.
 
@@ -101,4 +101,4 @@ The owner decides what the product does. The agent's job is to make those decisi
 
 - Visual work is "done" only after the owner has looked at it. The agent's tests, screenshots and checks are necessary but not enough.
 - Never declare "all done" with a known gap parked.
-- A recap of "what's left" always includes the project's to-do file, not only the issues.
+- A recap of "what's left" covers every place the project keeps open work (issues, `docs/tasks/`, any to-do file).

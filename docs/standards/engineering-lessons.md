@@ -1,6 +1,6 @@
 # Engineering lessons
 
-> Technical gotchas already paid for once, each with a bug or a rollback. Part 1 applies to any project. Part 2 is grouped by technology: read a section only if the project uses it. Add new lessons here when they are general; project-specific ones go in the project's own notes.
+> Technical gotchas, each one a real bug or rollback. Part 1 applies to any project. Part 2 is grouped by technology: read a section only if the project uses it. Add new lessons here when they are general; project-specific ones go in the project's own notes.
 
 # Part 1: general
 

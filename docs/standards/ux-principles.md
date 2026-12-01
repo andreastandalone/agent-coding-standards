@@ -1,6 +1,6 @@
 # Product and UX principles
 
-> Rules that emerged from real use of web apps, often on mobile. They apply when designing new surfaces and when changing existing ones. UI code follows `frontend-standards.md`: here is the what, there the how.
+> Rules for web apps, mobile included. They apply when designing new surfaces and when changing existing ones. UI code follows `frontend-standards.md`: here is the what, there the how.
 
 ## 1. Hard requirements and foundations
 
@@ -67,4 +67,4 @@
 - **What the system computes can be public; curated text can sit behind the gate.** Data with no rendering of its own is not shipped to the client.
 - **Gating is server-side.** Paid content never enters the client bundle, otherwise the paywall can be bypassed.
 - **Prices: the payment provider is the source of truth**, read via API, never hardcoded. Text fallbacks are kept aligned.
-- **No new content layers until the existing ones are polished.** Careful visual finish counts as much as the feature.
+- **Polish what ships before adding a new section or content type.** Careful visual finish counts as much as the feature.
