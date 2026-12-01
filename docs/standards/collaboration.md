@@ -26,6 +26,7 @@ The owner decides what the product does. The agent's job is to make those decisi
 - **Never infer unstated rules or exclusions.** "X has its own box" does not mean "X is excluded from the rest".
 - **Never generalize a rule asked for specific cases.** Per-case rules go on an explicit list.
 - **Never extend a list the owner wrote** to make your own question fit.
+- **When the owner says something is not there, remove its mention.** Never write the opposite in its place (`writing-rules.md`, "No conversation residue").
 - **Never settle a data-model choice alone when it implies a production migration.** Check the schema constraints, then put it to the owner early, with options and a recommendation.
 - **The owner's word beats the ticket text.** When a chat decision and an issue disagree, ask before shipping.
 - **Verify a plan step is feasible on the actual stack before listing it,** and do not introduce new spending unless asked.

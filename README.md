@@ -22,12 +22,12 @@ It works on new and existing projects, and the same line updates an installed co
 - **Decisions belong to the owner.** The agent recommends, explains in plain words, then executes on an explicit ok.
 - **Never the em dash** (U+2014), in any text, comment or message.
 
-## Left out on purpose
+## What it is not
 
-- **Skill copies of the standards**: in a project the docs are the source. If you also keep `coding-standards` or `frontend-standards` as global skills, copy the doc text into them.
-- **Project memory file**: the agent's native memory covers preferences; project traps go into the Working notes of `AGENTS.md`, general ones into `docs/standards/engineering-lessons.md`, decisions into ADRs.
-- **Stack-specific tooling** (fixed ports, workspace filters, framework plugins): added at kickoff once the stack is chosen.
-- **Aesthetics**: fonts, palettes and brand belong to each project's design system. These standards only ban the patterns that read as machine-made (`docs/standards/frontend-standards.md`, section 8).
+- **A design system.** Fonts, palettes and brand stay with each project. The standards only ban the patterns that read as machine-made.
+- **Tied to a language or framework.** The rules hold for any stack; the lint configs are ready for JavaScript and CSS, and the kickoff adapts them to the stack chosen.
+- **A boilerplate.** It brings no application code and picks no stack.
+- **Tied to one agent.** Any agent that reads `AGENTS.md` follows it.
 
 ## Credits
 
