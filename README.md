@@ -17,7 +17,7 @@ It works on new and existing projects, and the same line updates an installed co
 - **Maximum simplicity.** The minimum solution that solves the problem; no duplication or complication without a reason.
 - **No band-aids.** Fix at the root; a workaround is declared as such, with its cost.
 - **Think laterally.** Before pushing down the obvious road, ask whether the problem can be removed instead of solved.
-- **The gate enforces what can be checked.** An agent can ignore a written rule, so every rule a machine can check becomes a lint rule, a test, a type or a CI step (`docs/standards/quality-gate.md`).
+- **Checked by machine.** Every rule a machine can check becomes a lint rule, a test or a CI step.
 - **Verify before claiming.** Real state (code, issues, files, data) always beats memory.
 - **Decisions belong to the owner.** The agent recommends, explains in plain words, then executes on an explicit ok.
 - **Never the em dash** (U+2014), in any text, comment or message.
