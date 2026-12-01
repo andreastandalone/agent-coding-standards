@@ -10,7 +10,7 @@ Prompt to resume work in a new session. Build it from `git status`, `git log` an
 
 - Issues: #<n> (with `--comments`), #<n>
 - Docs: `<path>`
-- Rules: `docs/coding-standards.md`, `<other relevant docs>`
+- Rules: `docs/standards/coding-standards.md`, `<other relevant docs>`
 
 ## Decisions already taken (do not reopen)
 

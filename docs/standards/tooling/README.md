@@ -1,6 +1,6 @@
 # Tooling
 
-The mechanical half of the rules (`docs/quality-gate.md`): what is already wired in the pack, and the stack-neutral snippets to merge at kickoff.
+The mechanical half of the rules (`docs/standards/quality-gate.md`): what is already wired in this repo, and the stack-neutral snippets to merge at kickoff.
 
 ## Already in place (no copy needed)
 
@@ -26,10 +26,10 @@ git config core.hooksPath .githooks
 | `package.json.snippet.json` | `package.json` | `prepare` script that activates the hooks (and survives a checkout without `.git`), the gate as `check` / `check:ci`, lint-staged config, dev dependencies pinned exactly. |
 | `eslint.config.mjs` | the ESLint config | No JSX `style` prop; file and function length limits; import boundaries with messages for the agent; `no-undef` in JSX; arbitrary-value utilities and AI slop tells in class strings. Debt list for legacy files. |
 | `stylelintrc.json` | `.stylelintrc.json` | Everywhere: no id selectors, no duplicate properties, AI slop tells. In CSS modules: no hex or named colors (tokens only), no `!important`. |
-| `stylelint-ai-slop.json` | next to `.stylelintrc.json` | The AI slop tells (`docs/frontend-standards.md`, section 8), extended by `stylelintrc.json`. |
-| `ci.yml` | `.github/workflows/ci.yml` | The gate in check mode, then deploy of that exact commit (`docs/git-and-release.md`, section 9). |
+| `stylelint-ai-slop.json` | next to `.stylelintrc.json` | The AI slop tells (`docs/standards/frontend-standards.md`, section 8), extended by `stylelintrc.json`. |
+| `ci.yml` | `.github/workflows/ci.yml` | The gate in check mode, then deploy of that exact commit (`docs/standards/git-and-release.md`, section 9). |
 | `gitignore` | `.gitignore` | Env files, agent state, installed skills, owner material, build and test output. |
-| `../templates/dependencies.md` | `docs/dependencies.md` | The dependency register the gate checks (`docs/quality-gate.md`, section 4). |
+| `../templates/dependencies.md` | `docs/dependencies.md` | The dependency register the gate checks (`docs/standards/quality-gate.md`, section 4). |
 | `stylelint-rem-typography.json` | `.stylelintrc.json` | Optional: rem only for typography, px elsewhere. Only if the app lets users scale text. |
 
 Without a JS toolchain, the pre-commit skips lint-staged: plug in the project's own linters there.

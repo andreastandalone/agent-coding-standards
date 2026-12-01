@@ -2,7 +2,7 @@
 
 Issues and PRDs live as GitHub issues in `<owner>/<repo>`. Use the `gh` CLI for everything (it infers the repo from `git remote -v`).
 
-- **Create**: `gh issue create --title "..." --body "..."` (heredoc for multi-line bodies). Structure in `docs/templates/issue.md`.
+- **Create**: `gh issue create --title "..." --body "..."` (heredoc for multi-line bodies). Structure in `docs/standards/templates/issue.md`.
 - **Read**: `gh issue view <n> --comments`. Always with comments: decisions often live there.
 - **List**: `gh issue list --state open --json number,title,labels --jq '[.[] | {number, title, labels: [.labels[].name]}]'` with `--label` / `--state` filters.
 - **Comment**: `gh issue comment <n> --body "..."`
@@ -11,7 +11,7 @@ Issues and PRDs live as GitHub issues in `<owner>/<repo>`. Use the `gh` CLI for 
 
 "Publish to the tracker" means create a GitHub issue. "Fetch the ticket" means `gh issue view <n> --comments`.
 
-Issue titles and bodies are written in the repo language (`docs/collaboration.md`, Messages).
+Issue titles and bodies are written in the repo language (`docs/standards/collaboration.md`, Messages).
 
 GitHub shares numbering between issues and PRs: a bare `#42` is resolved with `gh pr view 42`, then `gh issue view 42`. External PRs are not treated as feature requests unless stated here.
 

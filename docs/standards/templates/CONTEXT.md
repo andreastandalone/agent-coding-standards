@@ -21,5 +21,5 @@ Domain glossary for <project>: one word, one concept, everywhere (code, issues, 
 
 ## Rules
 
-- Names of things visible in the UI are the owner's decision (`docs/collaboration.md`, section 2).
+- Names of things visible in the UI are the owner's decision (`docs/standards/collaboration.md`, section 2).
 - An internal name (code, table) may differ from the product name: record it here.

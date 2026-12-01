@@ -110,7 +110,7 @@ Every production release gets a version bump. The agent recommends it from what 
 - **A CI deploy key can only deploy.** On the server it is pinned to a forced command (`command="<deploy-script>",restrict` in `authorized_keys`) that accepts `deploy <40-hex sha>` for a commit on `main`, and nothing else.
 - **After a push, wait for the CI run of that commit**, then verify the live result (e.g. `curl` the changed page or endpoint).
 - **A nightly scheduled build** is needed when prerendered pages or the sitemap depend on content with a future publication date.
-- CI templates: `docs/tooling/ci.yml`. Actions pinned to a commit SHA (a tag can be moved), `permissions: contents: read` by default.
+- CI templates: `docs/standards/tooling/ci.yml`. Actions pinned to a commit SHA (a tag can be moved), `permissions: contents: read` by default.
 - Server config files in the repo are not applied if CI only syncs and restarts: check how they actually reach production.
 - A maintenance switch (flag file read by middleware, no restart) blocks writes during a migration while read-only traffic keeps working.
 - Graceful shutdown: on SIGTERM, drain pending writes and in-flight sends, then close the DB. The process manager's kill timeout exceeds the shutdown window.

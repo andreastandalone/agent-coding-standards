@@ -25,7 +25,7 @@
 
 ## 3. Issues and triage
 
-- **Self-contained issues**: goal, files involved, acceptance criteria, explicit dependencies, so an agent can work without asking. Template in `docs/templates/issue.md`.
+- **Self-contained issues**: goal, files involved, acceptance criteria, explicit dependencies, so an agent can work without asking. Template in `docs/standards/templates/issue.md`.
 - **An issue says how the work will be proven**, not only what to build: "a regression test seen failing on the current code; the gate green".
 
 ## 4. The loop for every piece of work
@@ -69,14 +69,14 @@
 ## 7. Memory
 
 - Use the agent's native memory for owner preferences, non-obvious learnings and mistakes not to repeat. The threshold for writing is low: a redundant entry costs little, a missing one makes you rediscover the same thing.
-- Project traps go into the Working notes of `AGENTS.md` (the rule, what happened, what it cost), committed like code. General technical gotchas go into `docs/engineering-lessons.md`; structural decisions go into `docs/adr/`; domain words go into the root `CONTEXT.md` (created from `docs/templates/CONTEXT.md` the first time).
+- Project traps go into the Working notes of `AGENTS.md` (the rule, what happened, what it cost), committed like code. General technical gotchas go into `docs/standards/engineering-lessons.md`; structural decisions go into `docs/adr/`; domain words go into the root `CONTEXT.md` (created from `docs/standards/templates/CONTEXT.md` the first time).
 - A superseded entry is marked as such, never silently deleted.
 - **Prune periodically**: remove duplicates, session narration, stale state and anything the code already shows; resolve contradictions to the current truth.
 - **A fact repeated in several documents is updated everywhere at once**: grep for it and update every copy in the same commit as the code. Better, keep it in one place and point to it.
 
 ## 8. Handoff
 
-When work continues in a new session, write a handoff from `docs/templates/handoff.md`, which says how to build it. For several agents in parallel, use `docs/templates/round-brief.md`.
+When work continues in a new session, write a handoff from `docs/standards/templates/handoff.md`, which says how to build it. For several agents in parallel, use `docs/standards/templates/round-brief.md`.
 
 ## 9. Delivery
 

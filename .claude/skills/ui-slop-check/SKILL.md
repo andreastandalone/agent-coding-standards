@@ -5,7 +5,7 @@ description: Checks a user interface for AI slop tells before it is shown or del
 
 # UI slop check
 
-The list of tells lives in `docs/frontend-standards.md`, section 8. This skill is the procedure that applies it, so nobody has to remember to.
+The list of tells lives in `docs/standards/frontend-standards.md`, section 8. This skill is the procedure that applies it, so nobody has to remember to.
 
 The project's design system wins. A tell the design system has adopted on purpose is listed as an exception in `AGENTS.md` (Absolute rules): skip it. Never change fonts, colors or brand on your own to "fix" a tell: flag the conflict and ask.
 

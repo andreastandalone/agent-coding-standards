@@ -2,7 +2,7 @@
 
 Third-party skills this pack relies on, pinned to one commit in `skills-lock.json` at the repo root, so every project and every contributor runs the same instructions under the same name. The installed copies are not committed (like `node_modules`); the lock is.
 
-Skills run with the agent's full permissions: read a skill in full before adding it or moving its pin. Pin to a commit at least a week old, as for packages (`docs/quality-gate.md`, section 4).
+Skills run with the agent's full permissions: read a skill in full before adding it or moving its pin. Pin to a commit at least a week old, as for packages (`docs/standards/quality-gate.md`, section 4).
 
 ## The set
 
@@ -23,13 +23,13 @@ Skills run with the agent's full permissions: read a skill in full before adding
 
 The UX skills give method, not aesthetics. On fonts, colors and brand the project's design system wins (`AGENTS.md`, Precedence).
 
-## The pack's own skills
+## Skills that ship with these standards
 
 Committed in `.claude/skills/`, not in the lock:
 
 | Skill | Use it |
 |---|---|
-| `ui-slop-check` | Before any UI is shown or delivered: lint, screenshots, the AI slop tells of `docs/frontend-standards.md`, section 8 |
+| `ui-slop-check` | Before any UI is shown or delivered: lint, screenshots, the AI slop tells of `docs/standards/frontend-standards.md`, section 8 |
 | `<project>-architecture` | Created by the project when its architecture notes outgrow `AGENTS.md` |
 
 ## Install or restore

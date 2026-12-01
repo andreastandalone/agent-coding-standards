@@ -1,5 +1,5 @@
 #!/bin/sh
-# Mechanical enforcement of the standards on staged files (docs/frontend-standards.md, section 9).
+# Mechanical enforcement of the standards on staged files (docs/standards/frontend-standards.md, section 9).
 #   1. lint-staged: ESLint and Stylelint on staged files only (config in package.json)
 #   2. optional: every NEW component appears in the Pattern Library
 #   3. optional: backend tests when backend files are staged (set BACKEND_DIR and BACKEND_TEST)

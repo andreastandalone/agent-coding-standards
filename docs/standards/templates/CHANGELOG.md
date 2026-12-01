@@ -1,6 +1,6 @@
 # Changelog
 
-Rules: `docs/git-and-release.md`, section 5.
+Rules: `docs/standards/git-and-release.md`, section 5.
 
 ## [Unreleased]
 

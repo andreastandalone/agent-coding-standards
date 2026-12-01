@@ -1,4 +1,4 @@
-# Source material the pack was distilled from: private, never published
+# Source material these standards were distilled from: private, never published
 _sources/
 
 # OS
@@ -8,7 +8,7 @@ _sources/
 .claude/settings.local.json
 .claude/worktrees/
 
-# Skills installed from skills-lock.json when testing the pack
+# Skills installed from skills-lock.json when testing
 .agents/
 .claude/skills/*
 !.claude/skills/ui-slop-check/

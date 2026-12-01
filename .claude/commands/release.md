@@ -2,10 +2,10 @@
 description: Release develop to production: propose the version, wait for the owner's approval, then changelog, merge, tag, push, verify.
 ---
 
-Run a production release following `docs/git-and-release.md` (sections 3, 4, 5, 6 and 9). The owner asked for it, so the round needs no further approval except the version number.
+Run a production release following `docs/standards/git-and-release.md` (sections 3, 4, 5, 6 and 9). The owner asked for it, so the round needs no further approval except the version number.
 
 1. **State of the branches.** `git fetch`, then list what `develop` has that `main` does not (`git log --oneline origin/main..origin/develop`). Check untracked files in content and source folders. Run the gate. If anything is red or `develop` is not pushed, stop and say so.
-2. **Propose the version.** From what actually changed, recommend patch, minor or major (`docs/git-and-release.md`, section 4), with one line of reason. Show a summary of at most ten lines: version, the user-facing changes, anything risky (migrations, env changes). **Wait for the owner to approve the version.** Do not continue on a generic "ok" to something else.
+2. **Propose the version.** From what actually changed, recommend patch, minor or major (`docs/standards/git-and-release.md`, section 4), with one line of reason. Show a summary of at most ten lines: version, the user-facing changes, anything risky (migrations, env changes). **Wait for the owner to approve the version.** Do not continue on a generic "ok" to something else.
 3. **Changelog.** Draft the CHANGELOG entry (user-facing items only, neutral developer language) and show it. Commit it on `develop` with an explicit pathspec once approved, together with the version bump in its single source.
 4. **Merge and tag in a temporary worktree**, never by switching branches in the shared clone:
    ```sh

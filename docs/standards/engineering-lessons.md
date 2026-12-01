@@ -170,12 +170,12 @@
 - **CSS Modules `composes:` of a local class** works only if that class is defined above in the same file.
 - **With GSAP**: prefer `fromTo` over `from`, avoid `once: true` on batch-created ScrollTriggers. To morph parametric shapes without plugins, animate one scalar parameter and recompute the path.
 - **React synthetic events bubble through portals** to the React parent, even though the DOM parent is elsewhere. A page-level drop zone checks `event.currentTarget.contains(event.target)` before acting.
-- **An undefined component in JSX only fails at render time**: a tab stayed blank for days. Lint with `no-undef` and `react/jsx-no-undef` (`docs/tooling/eslint.config.mjs`).
+- **An undefined component in JSX only fails at render time**: a tab stayed blank for days. Lint with `no-undef` and `react/jsx-no-undef` (`docs/standards/tooling/eslint.config.mjs`).
 
 ## Tailwind v4
 
 - **Only theme variables used by some utility are emitted at runtime**: a `var(--token)` never referenced by a utility does not exist and the declaration becomes invalid silently. Tokens needed outside utilities go in `:root`, not in `@theme`.
-- **User-scalable text via root font size**: if users can enlarge text, rem is used only for font-size, line-height and letter-spacing; spacing and boxes in px, otherwise the whole layout scales. Pin `--spacing` in px. Guard with Stylelint (`docs/tooling/stylelint-rem-typography.json`).
+- **User-scalable text via root font size**: if users can enlarge text, rem is used only for font-size, line-height and letter-spacing; spacing and boxes in px, otherwise the whole layout scales. Pin `--spacing` in px. Guard with Stylelint (`docs/standards/tooling/stylelint-rem-typography.json`).
 - **`zoom` to "freeze" a subtree does not work** with rem layouts: current Chrome alters rem computation too.
 
 ## Color (oklch)

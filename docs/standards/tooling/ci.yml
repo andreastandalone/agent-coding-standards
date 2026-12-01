@@ -2,7 +2,7 @@
 #
 # `check` runs the same gate as a laptop (`check:ci`: it verifies formatting instead of writing it),
 # then fails if the gate left any file changed. `deploy` runs only on main, only after `check`
-# passed, and deploys that exact commit (docs/git-and-release.md, section 9).
+# passed, and deploys that exact commit (docs/standards/git-and-release.md, section 9).
 #
 # Every action is pinned to a full commit SHA, with the tag in a comment: a tag can be moved.
 # Look up the SHA of the release you want on the action's releases page.
@@ -53,7 +53,7 @@ jobs:
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
           SHA: ${{ github.sha }}
         # On the server the key is pinned to a forced command that accepts only `deploy <sha>`
-        # for a commit on main (docs/git-and-release.md, section 9).
+        # for a commit on main (docs/standards/git-and-release.md, section 9).
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy

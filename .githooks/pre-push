@@ -1,6 +1,6 @@
 #!/bin/sh
 # Guard: pushing to main triggers the production deploy.
-# Workflow: feature/* -> develop -> main (release only). See docs/git-and-release.md.
+# Workflow: feature/* -> develop -> main (release only). See docs/standards/git-and-release.md.
 # Intentional release override:  ALLOW_PUSH_MAIN=1 git push origin main
 #
 # stdin lines: <local ref> <local sha> <remote ref> <remote sha>

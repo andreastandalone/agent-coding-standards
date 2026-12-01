@@ -92,7 +92,7 @@ When a project already ships a utility-first ecosystem, do not fight it and do n
 - **Third-party primitives (e.g. shadcn/ui) stay as they are.** Rewriting them costs more than it returns. A restyle changes the scale and the tokens they read (e.g. `--radius`); if a primitive must change, only through tokens, never arbitrary values.
 - **Colors only through semantic utilities backed by variables** (`bg-background`, `text-muted-foreground`). Never raw palette or arbitrary values (`text-gray-500`, `bg-[#333]`): they escape theming.
 - **Theming still happens ONLY in the global core** by redefining custom properties. Never scatter `dark:` color overrides through markup.
-- **Spacing and size utilities stay on the configured scale** (`p-4`, never `p-[17px]`). Lint bans arbitrary-value utilities in components (ESLint snippet in `docs/tooling/`).
+- **Spacing and size utilities stay on the configured scale** (`p-4`, never `p-[17px]`). Lint bans arbitrary-value utilities in components (ESLint snippet in `docs/standards/tooling/`).
 - **Named variants via CVA** (or equivalent) instead of copy-pasted utility strings. CVA is the modifier layer: what `--modifier` was in BEM.
 - **The second time a utility combination repeats, extract it** (a component with its module, or a CVA variant). Repeating utility soup is duplication like any other.
 - **New custom components are born as CSS Modules** even in these projects. Utilities are acceptable for throwaway layout glue inside a component, not as its identity.
@@ -114,7 +114,7 @@ Patterns that make an interface read as "an AI made this", whatever the brand. T
 
 ### Enforced by lint
 
-`docs/tooling/stylelint-ai-slop.json`, and the ESLint snippet for utility classes:
+`docs/standards/tooling/stylelint-ai-slop.json`, and the ESLint snippet for utility classes:
 
 - **Side-stripe borders**: `border-left` or `border-right` wider than 1px as a colored accent on cards, list items, callouts or alerts. Worse on a rounded card, where the stripe fights the corners. Use a full border, a background tint, a leading icon, or nothing.
 - **Gradient text**: `background-clip: text` over a gradient, often on headings and metrics. Solid color; emphasis through weight or size.
