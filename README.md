@@ -1,6 +1,6 @@
 # Agent coding standards
 
-I am a front-end developer with almost twenty years of experience. When AI agents started writing most of my code, I needed them to follow the rules and the style I have built over those years: how a project is structured, how components and CSS are organized, how the UI looks and behaves, how the agent works with me. This repository is that set of rules, written for agents (Claude Code, Codex and similar) and enforced by lint and tests wherever a machine can check them.
+This project comes from the need, as a front-end developer and UX designer with almost twenty years of experience, to give a set of instructions and best practices to AI coding agents, so that they can think and write code that follows all the best practices I have developed over the years. This set of rules instructs and guide every agent on how a project is structured, how components and CSS are organized, how the UI looks and behaves, how the agent works and answers me, in order to produce the best quality of code and maintaining the project well structured and organized, avoiding both slop and bloating over time.
 
 ## Install
 
@@ -31,7 +31,7 @@ It works on new and existing projects, and the same line updates an installed co
 
 ## Credits
 
-- The quality gate, the working notes and the slop-to-control table owe a lot to Valerio Innocenti Sedili's talk [Vibe coding senza slop](https://github.com/innocentiv/vibe-coding-without-slop) (BolognaJS, November 2026) and to the [cedo](https://github.com/innocentiv/cedo) repository it describes.
+- The quality gate, the working notes and the slop-to-control table owe a lot to Valerio Innocenti Sedili's talk [Vibe coding senza slop](https://github.com/innocentiv/vibe-coding-without-slop) (BolognaJS, November 2026).
 - The AI slop tells and the `ui-slop-check` skill are adapted from [impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache-2.0).
 - Pinned skills: [mattpocock/skills](https://github.com/mattpocock/skills) and [Intent](https://github.com/ghaida/intent) by Ghaida Zahran (CC0).
 
