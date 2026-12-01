@@ -17,8 +17,8 @@ It works on new and existing projects, and the same line updates an installed co
 - **Maximum simplicity.** Choose the smallest solution that solves the problem, without duplication or needless complexity.
 - **No band-aids.** Fix at the root; a workaround is declared as such, with its cost.
 - **Think laterally.** Before taking the obvious road, ask whether the problem can be removed instead of solved.
-- **Trust, but verify.** Agents can skip a written rule, so lint, tests, the quality gate and an independent review check every piece of work.
-- **Real state beats memory.** Before claiming anything, the agent checks the code, issues, files and data.
+- **Test everything.** Agents can skip a written rule, so lint, tests, the quality gate and an independent review check every piece of work.
+- **Verify before claiming.** Real state (code, issues, files, data) always beats memory.
 - **Decisions belong to the owner.** The agent recommends, explains in plain words, then executes on an explicit ok.
 - **Never the em dash.** U+2014 stays out of every text, comment and message.
 
