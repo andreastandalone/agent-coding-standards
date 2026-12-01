@@ -1,0 +1,31 @@
+# Merge into the project's .gitignore at kickoff.
+
+# Env: every clone starts unconfigured; .env.example holds development placeholders only
+.env
+.env.*
+!.env.example
+
+# Agent state
+.claude/settings.local.json
+.claude/worktrees/
+# Third-party skills are installed from skills-lock.json, like node_modules; the project's own stay
+.agents/
+.claude/skills/*
+!.claude/skills/*-architecture/
+
+# Owner's local material
+handoff/
+
+# Build, test and coverage output
+dist/
+build/
+coverage/
+.artifacts/
+
+# Local databases
+*.sqlite
+*.sqlite-*
+*.db
+
+# OS
+.DS_Store

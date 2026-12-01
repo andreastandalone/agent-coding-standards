@@ -1,0 +1,20 @@
+{
+  "scripts": {
+    "prepare": "test -e .git && git config core.hooksPath .githooks || true",
+    "check": "npm run format && npm run lint && npm run typecheck && npm run deadcode && npm run docs:links && npm test",
+    "check:ci": "npm run format:check && npm run lint && npm run typecheck && npm run deadcode && npm run docs:links && npm test",
+    "lint": "eslint . --max-warnings=0 && stylelint \"**/*.css\" --max-warnings=0",
+    "deadcode": "knip"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": "eslint --max-warnings=0 --no-warn-ignored",
+    "*.css": "stylelint --max-warnings=0"
+  },
+  "devDependencies": {
+    "eslint": "<exact version>",
+    "eslint-plugin-react": "<exact version>",
+    "knip": "<exact version>",
+    "lint-staged": "<exact version>",
+    "stylelint": "<exact version>"
+  }
+}

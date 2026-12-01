@@ -1,0 +1,50 @@
+#!/bin/sh
+# Mechanical enforcement of the standards on staged files (docs/frontend-standards.md, section 9).
+#   1. lint-staged: ESLint and Stylelint on staged files only (config in package.json)
+#   2. optional: every NEW component appears in the Pattern Library
+#   3. optional: backend tests when backend files are staged (set BACKEND_DIR and BACKEND_TEST)
+# Escape hatch for 2: put the marker `pattern-exempt` in the component file.
+# Never bypass with --no-verify; CI runs the same lint anyway.
+#
+# Installed by `git config core.hooksPath .githooks` (the `prepare` script does it).
+
+# Leave empty if the project has no Pattern Library.
+COMPONENTS_DIR=""   # e.g. src/components
+PATTERN_LIBRARY=""  # e.g. src/pages/PatternLibrary.tsx
+
+# Leave empty to skip. The full gate still runs in CI.
+BACKEND_DIR=""      # e.g. server/
+BACKEND_TEST=""     # e.g. npm --prefix server test
+
+root=$(git rev-parse --show-toplevel)
+fail=0
+
+# 1. Linters on staged files
+if [ -f "$root/package.json" ] && grep -q '"lint-staged"' "$root/package.json"; then
+  if ! (cd "$root" && npx --no-install lint-staged); then
+    echo "A justified exception is a comment on that line, with its reason:"
+    echo "  CSS: /* stylelint-disable-line <rule> -- <reason> */"
+    echo "  JS:  // eslint-disable-next-line <rule> -- <reason>"
+    fail=1
+  fi
+fi
+
+# 2. New components must be in the Pattern Library
+if [ -n "$PATTERN_LIBRARY" ] && [ -f "$root/$PATTERN_LIBRARY" ]; then
+  for f in $(git diff --cached --name-only --diff-filter=A -- "$COMPONENTS_DIR" | grep -E '\.(jsx|tsx|vue|svelte)$'); do
+    git show ":$f" | grep -qF 'pattern-exempt' && continue
+    name=$(basename "$f" | sed -E 's/\.(jsx|tsx|vue|svelte)$//')
+    if ! grep -qF "$name" "$root/$PATTERN_LIBRARY"; then
+      echo "✗ new component '$name' is not in the Pattern Library ($PATTERN_LIBRARY). Add it, or mark the file pattern-exempt."
+      fail=1
+    fi
+  done
+fi
+
+# 3. Backend tests when backend files are staged
+if [ -n "$BACKEND_DIR" ] && [ -n "$BACKEND_TEST" ] && git diff --cached --name-only -- "$BACKEND_DIR" | grep -q .; then
+  (cd "$root" && sh -c "$BACKEND_TEST") || fail=1
+fi
+
+[ "$fail" -ne 0 ] && { echo "commit blocked: fix the above."; exit 1; }
+exit 0

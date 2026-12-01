@@ -1,0 +1,21 @@
+#!/bin/sh
+# Guard: pushing to main triggers the production deploy.
+# Workflow: feature/* -> develop -> main (release only). See docs/git-and-release.md.
+# Intentional release override:  ALLOW_PUSH_MAIN=1 git push origin main
+#
+# stdin lines: <local ref> <local sha> <remote ref> <remote sha>
+while read local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main)
+      if [ "$ALLOW_PUSH_MAIN" != "1" ]; then
+        echo "" >&2
+        echo "BLOCKED: push to 'main' triggers the production deploy." >&2
+        echo "Merge into 'develop' first. For a real release run:" >&2
+        echo "    ALLOW_PUSH_MAIN=1 git push origin main" >&2
+        echo "" >&2
+        exit 1
+      fi
+      ;;
+  esac
+done
+exit 0

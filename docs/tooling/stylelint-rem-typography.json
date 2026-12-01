@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "unit-disallowed-list": [
+      ["rem"],
+      {
+        "ignoreProperties": {
+          "rem": ["font-size", "line-height", "letter-spacing"]
+        },
+        "message": "rem only for font-size/line-height/letter-spacing; use px for everything else (1rem = 16px)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+# Frontend Standards
+
+> Rules for UI code: CSS architecture, naming, tokens, typography, components. Self-contained: every concept it uses is defined here. Meant to apply to any project, new or already started (see section 10 for adoption). It takes precedence over default behavior. General coding rules (thinking, naming, comments, errors, tests) live in the companion `coding-standards` document/skill: read both when working on UI.
+
+Guiding principle: code is written once and read a hundred times. Optimize for readability and maintainability, not for the rush of the moment.
+
+## 1. Architecture: two regimes, no third place
+
+All styling lives in exactly one of two places:
+
+1. **Global core**: the design-system owner's domain. Small, slow-growing, human-supervised.
+   - `tokens.css`: every design token (colors, spacing scale, type scale, radii, shadows, z-index, durations) as CSS custom properties. This is the ONLY theming point: dark mode, brands and contrast variants redefine variables here and nowhere else.
+   - `base.css`: reset, HTML elements, base typography.
+   - `layout.css`: structural page layout (grids, containers, header, sidebar, footer).
+   - These are CONCEPTUAL layers: whether they live in three files or as commented sections of one global stylesheet is secondary. The boundary is what matters: the global core contains only tokens, base, structural layout and theming, nothing else.
+   - The entry stylesheet only imports other files: no rules are written directly in it.
+2. **Component modules**: where day-to-day styling lives. One `Component.module.css` colocated with its component (or the platform's scoped equivalent: Vue SFC scoped styles, Svelte component styles). The build tool scopes the class names, so styles cannot leak out and cannot be broken from outside. A component's structure, variants and states all live in its module.
+
+**No third place.** A style is either design system / structural layout (global core) or it belongs to one component (its module). Never accumulate component styles in a global stylesheet: classes that are neither governed tokens nor clearly local are where orphan rules and fear-of-change are born. When you touch a legacy global component class, migrate it to its component's module ("leave it cleaner than you found it").
+
+## 2. Naming
+
+- **Important elements get a semantic class name** describing their role or function: `.emptyState`, `.priceRow`, `.summary`. The name exists so a human can read the DOM or the JSX and point at things precisely ("the priceRow in Card"). Not every element needs one: purely incidental wrappers may go unnamed.
+- Names are human words. Never opaque (`._x7f`), never a description of the look (`.redBig`): the look changes, the role does not.
+- **Scoping replaces BEM ceremony.** Inside a module, `.item` is enough: it compiles to something like `Card_item_h4x` and cannot collide. BEM (`block__element--modifier`) remains the convention for CSS that is truly global (legacy stylesheets, the rare global module), where names must carry their own namespace.
+- The **id is for JS only** (hooks, tests, anchors): never reference it in CSS selectors.
+
+```css
+/* Card.module.css */
+.root    { padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-surface); }
+.compact { padding: var(--space-2); }
+.title   { font-size: var(--text-lg); }
+```
+
+```tsx
+// Card.tsx
+<article className={cx(styles.root, compact && styles.compact)}>
+  <h3 className={styles.title}>{title}</h3>
+</article>
+```
+
+**Variants extend, they never duplicate.** A variant is one extra class layered on the base (`.compact` above), not a copy of the block with one value changed.
+
+## 3. Non-negotiable rules
+
+- **Never use inline styles.** The only exception: values not known ahead of time (computed at runtime, from the database, from external sources) and CSS variables (`style={{ '--x': v }}`). Anything static belongs in a CSS class.
+- **No hand-written "system" values: use tokens.** See section 4 for the precise distinction.
+- **Never use `!important`**, except in extreme cases documented with a comment explaining why.
+- **Work with scoping and low specificity**, not by piling up overrides.
+
+## 4. Tokens and values (what "no hardcoding" means)
+
+A **token** is a design-system value defined once (typically a CSS custom property, e.g. `--color-...`) and reused everywhere, so it stays consistent and can be changed from a single place.
+
+Three cases, to tell apart every time you are about to write a value:
+
+1. **System value (color, font, radius, duration, shadow, z-index): always a token.** Colors especially: never a hex value inside a component, always `var(--color-...)`. If the token does not exist, create it in the global core, then use it.
+2. **Spacing and sizes: use the existing SCALE, not arbitrary values.** If the project has a spacing scale (a finite set of steps), lean on it. The problem is not the number itself, it is inventing one that is off the scale: if you reach for `14px`, it almost always means the right step was `12` or `16`. A scale is a finite set of values, not one token per number.
+3. **A truly local, one-off value: a named constant, not a global token.** Example: the internal math of an SVG drawing (radii, offsets). It is not part of the design system, but it must not be scattered as a magic number: give it a name (a constant in the component, or a scoped CSS variable).
+
+```css
+/* BAD: raw system values */
+.title { color: #6c4bd8; margin-top: 13px; }
+
+/* GOOD: token + scale */
+.title { color: var(--color-accent); margin-top: var(--space-3); }
+```
+
+The practical test, every time: *does it repeat, or does it need to stay consistent / themeable?* then token or scale. *Is it a purely local one-off?* then a named constant. *Is it a color?* token, always.
+
+## 5. Typography
+
+- **Sizes in `rem`** (relative to the root font size), not in `px`, so text scales with the user's settings. The only absolute value is the root's base size.
+- **Modular type scale:** a finite set of sizes (tokens), no arbitrary font sizes scattered around.
+- **Unitless `line-height`** (e.g. `1.5`): it scales in proportion to the font size.
+- **Font families from the design system** (tokens), kept to a small number; no font families hand-written in components.
+- **Hierarchy** built from the scale (size and weight), not from random values.
+- **Readability:** keep long-form line length contained (about 45 to 75 characters); ensure sufficient contrast; do not go below a readable size for body text.
+
+## 6. Components (React and similar)
+
+- One component, one responsibility. Extract self-contained pieces; share what repeats.
+- Static styles go in the component's CSS module. Dynamic values go through CSS variables (`style={{ '--x': v }}`) or are written at runtime to element refs (e.g. an animation loop). Never put static styling logic inline.
+- Typed props; no props or configurability that were not requested.
+- Use an id only when JS or tests need it, never for styling.
+- 🛑 **FUNDAMENTAL: keep the Pattern Library in sync.** If the project maintains a pattern library / component gallery (a page showcasing the shared UI primitives), every time you create a new component OR modify an existing one you MUST update that gallery with a live example of its variants and states. That gallery is the single source of truth for what already exists: keeping it complete and current is what makes "reuse before you create" actually work. A new or changed component not reflected there does not count as done.
+
+## 7. Inherited utility-first stacks (Tailwind, shadcn and similar)
+
+When a project already ships a utility-first ecosystem, do not fight it and do not rewrite it. Confine it:
+
+- **Third-party primitives (e.g. shadcn/ui) stay as they are.** Rewriting them costs more than it returns. A restyle changes the scale and the tokens they read (e.g. `--radius`); if a primitive must change, only through tokens, never arbitrary values.
+- **Colors only through semantic utilities backed by variables** (`bg-background`, `text-muted-foreground`). Never raw palette or arbitrary values (`text-gray-500`, `bg-[#333]`): they escape theming.
+- **Theming still happens ONLY in the global core** by redefining custom properties. Never scatter `dark:` color overrides through markup.
+- **Spacing and size utilities stay on the configured scale** (`p-4`, never `p-[17px]`). Lint bans arbitrary-value utilities in components (ESLint snippet in `docs/tooling/`).
+- **Named variants via CVA** (or equivalent) instead of copy-pasted utility strings. CVA is the modifier layer: what `--modifier` was in BEM.
+- **The second time a utility combination repeats, extract it** (a component with its module, or a CVA variant). Repeating utility soup is duplication like any other.
+- **New custom components are born as CSS Modules** even in these projects. Utilities are acceptable for throwaway layout glue inside a component, not as its identity.
+- **Give important elements a name anyway.** Even in utility markup, an element worth talking about gets a stable semantic class first, so humans and agents can refer to it:
+
+```tsx
+{/* BAD: unnamed div soup, raw palette, off-scale value */}
+<div className="flex flex-col gap-[13px] p-6 text-gray-500 dark:text-gray-400">
+
+{/* GOOD: named, semantic color utility, on-scale */}
+<div className="empty-state flex flex-col gap-3 p-6 text-muted-foreground">
+```
+
+## 8. AI slop tells
+
+Patterns that make an interface read as "an AI made this", whatever the brand. They are banned by default. The design system can allow one on purpose: write the exception in `AGENTS.md` (Absolute rules) with its reason. Most are lint rules in the gate (`docs/tooling/stylelint-ai-slop.json`, the ESLint snippet for utility classes); the rest are checked in review.
+
+**Enforced by lint**
+
+- **Side-stripe borders**: `border-left` or `border-right` wider than 1px as a colored accent on cards, list items, callouts or alerts. Use a full border, a background tint, a leading icon, or nothing.
+- **Gradient text**: `background-clip: text` over a gradient. Emphasis comes from weight or size.
+- **Over-rounded containers**: a radius of 24px or more on cards, sections or inputs. A full pill is fine for tags and buttons.
+- **Arbitrary z-index** (`999`, `9999`): use a named z-index scale in the tokens.
+- **Decorative stripe backgrounds** (`repeating-linear-gradient`).
+- **Glass by default**: `backdrop-filter: blur()` needs a justified disable comment.
+- **Warm-neutral token names** (`--cream`, `--sand`, `--beige`, `--paper`, `--parchment`, `--linen`, `--ivory`, `--bone`, `--wheat`): the name is already the tell.
+
+**Checked in review**
+
+- A cream, sand or beige near-white page background; a purple-to-blue gradient as the accent.
+- Cards inside cards. Cards as the default container: use spacing and alignment, and a card only when the content is distinct and actionable.
+- Identical card grids: icon, heading and text repeated with the same size.
+- The hero-metric template: big number, small label, supporting stats, gradient accent.
+- A tiny uppercase tracked label ("eyebrow") above every section, or numbered markers (01, 02, 03) as section scaffolding. One deliberate kicker, or numbers on a real sequence, are fine.
+- A 1px border and a soft wide shadow on the same element: pick one.
+- Hand-drawn or sketchy SVG illustrations and paper-grain filters: no illustration beats a crude one.
+- Text that overflows its container at some width: check headings at every breakpoint.
+- A modal as the first idea; motion that conveys no state; the same entrance animation on every section; content hidden until a reveal animation fires (it never fires in hidden tabs or headless renderers).
+- An animation without a `prefers-reduced-motion` alternative.
+- Copy tells live in `writing-rules.md`.
+
+## 9. Enforcement (make the rules automatic)
+
+Written rules are not enough: they must be enforced by something mechanical, so they do not depend on the memory of whoever is writing.
+
+- **ESLint** forbids the `style` prop on DOM elements. Legitimate exceptions (CSS variables, dynamic values) are marked with a justified disable comment.
+- **Stylelint** enforces token discipline in CSS: ban raw hex colors and off-scale lengths in modules (e.g. `declaration-property-value-allowed-list` or a scale plugin). No id selectors and no duplicate properties anywhere, global core included.
+- **Colors hard-coded in components** escape Stylelint: the gate also greps `.tsx`/`.jsx` (or the framework's files) for `#hex`, `rgb(`, `rgba(`, `hsl(` and `oklch(` outside the token files.
+- **AI slop tells** (section 8) are lint rules too.
+- **A pre-commit hook** runs the linters on staged files only (e.g. via lint-staged): a commit that violates them is blocked.
+- **Always verify before committing:** clean typecheck and lint.
+
+## 10. Pre-commit checklist
+
+- [ ] No static inline styles (only dynamic / DB / external values, or CSS variables).
+- [ ] No raw system values: colors and the like from tokens, spacing from the scale.
+- [ ] Every new style is in the right place: token/layout in the global core, component styles in the component's module. No new classes added to a global stylesheet.
+- [ ] Important elements have semantic names; no opaque names; no ids in CSS selectors; no `!important`.
+- [ ] Variants extend a base class, nothing is duplicated to change one value.
+- [ ] Inherited stacks: no raw palette utilities, no off-scale arbitrary values, repeated combos extracted.
+- [ ] Every new or modified component is reflected in the pattern library / component gallery (if one exists).
+- [ ] Typography in `rem` from the scale; unitless `line-height`.
+- [ ] No AI slop tells (section 8).
+- [ ] The gate is green.
+
+## 11. Adopting this on an existing project
+
+An existing codebase is rarely compliant from day one. These are the TARGET rules: every file you touch should be moved toward them. Legacy global component classes migrate to their component's module when you touch that component; inline styles are cleaned from the files you edit. The full migration is opportunistic ("when you touch it, move it"), not a big-bang pass, unless a dedicated cleanup pass is explicitly planned.

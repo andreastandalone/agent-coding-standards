@@ -1,0 +1,13 @@
+# Source material the pack was distilled from: private, never published
+_sources/
+
+# OS
+.DS_Store
+
+# Local agent state
+.claude/settings.local.json
+.claude/worktrees/
+
+# Skills installed from skills-lock.json when testing the pack
+.agents/
+.claude/skills/

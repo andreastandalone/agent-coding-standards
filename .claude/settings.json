@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-standards.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(* rm -rf *)",
+      "Bash(* rm -r *)",
+      "Bash(ssh * rm *)",
+      "Bash(ssh * DROP *)",
+      "Bash(ssh * DELETE FROM *)",
+      "Bash(* s3 rm *)",
+      "Bash(* s3 rb *)",
+      "Bash(* DeleteBucket*)",
+      "Bash(git reset --hard*)",
+      "Bash(* git reset --hard*)",
+      "Bash(git push --force*)",
+      "Bash(* git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(* git push -f*)",
+      "Bash(git stash*)",
+      "Bash(* --no-verify*)"
+    ]
+  }
+}

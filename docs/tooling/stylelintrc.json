@@ -1,0 +1,17 @@
+{
+  "extends": ["./stylelint-ai-slop.json"],
+  "rules": {
+    "selector-max-id": 0,
+    "declaration-block-no-duplicate-properties": true
+  },
+  "overrides": [
+    {
+      "files": ["**/*.module.css"],
+      "rules": {
+        "color-no-hex": true,
+        "color-named": "never",
+        "declaration-no-important": true
+      }
+    }
+  ]
+}
