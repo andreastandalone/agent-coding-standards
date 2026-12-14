@@ -19,6 +19,12 @@ Brand rules from `AGENTS.md` still apply (UI language, brand casing, forbidden w
 - **No "no X, no Y" pairs** and no "and nothing else" closers.
 - **No empty aphorisms**: the "deep" sentence that, reread, says nothing operational.
 - **No inventory sentences**: one subject with three objects and three topics is a list in disguise. Split it or make a real list.
+- **No tails after the comma.** A sentence says one thing. Do not stick a piece on its end after a comma ("…, free", "…, curves included", "…, also from other folders", "…, to rebuild the sound"). Test: drop what follows the last comma; if the sentence still stands on its own, that piece is a tail. The fix depends on its weight:
+  - *It carries weight*: it becomes a sentence of its own. "Volume, pan and sends, with their automation, curves included." becomes "Volume, pan and sends. Their automation comes across with its curves."
+  - *It can be said without words*: it goes into an icon or the context. "Download for Mac, free" becomes [Apple icon] "Free download".
+  - *It is not needed*: it goes.
+
+  Buttons and labels have no exception: a CTA says one thing.
 - **No strings of verbless fragments.** A label is fine as a heading; in running text it needs a subject and a verb.
 - **No abstract subjects**: the subject is a person, the product or a concrete thing, never an abstraction ("the need", "the workflow", "the drive").
 - **No repeated formulas**: never the same opener or pattern in nearby passages; never turn a scheme into a mechanical template.
